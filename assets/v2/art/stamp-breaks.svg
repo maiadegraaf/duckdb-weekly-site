@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="BREAKS rubber stamp">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <path id="arc" d="M30 80 A50 50 0 0 1 130 80"/>
+    <path id="arc2" d="M24 84 A56 56 0 0 0 136 84"/>
+  </defs>
+  <g filter="url(#ink)" transform="rotate(-9 80 80)" fill="none" stroke="#b3432b">
+    <circle cx="80" cy="80" r="68" stroke-width="5"/>
+    <circle cx="80" cy="80" r="60" stroke-width="1.6"/>
+    <circle cx="80" cy="80" r="38" stroke-width="1.6"/>
+    <text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="13" letter-spacing="3" fill="#b3432b" stroke="none">
+      <textPath href="#arc" startOffset="50%" text-anchor="middle">FIELD NOTES</textPath>
+    </text>
+    <text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="12" letter-spacing="3" fill="#b3432b" stroke="none">
+      <textPath href="#arc2" startOffset="50%" text-anchor="middle">HONK</textPath>
+    </text>
+    <text x="80" y="87" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="21" letter-spacing="1" fill="#b3432b" stroke="none">BREAKS</text>
+  </g>
+</svg>

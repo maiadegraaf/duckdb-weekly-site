@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Preening duck">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wc)">
+    <ellipse cx="100" cy="138" rx="70" ry="6" fill="#c9bfa4" opacity=".5"/>
+    <path d="M92 108 L90 136 M114 108 L116 136" stroke="#d98a3a" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M78 138 h24 M106 138 h24" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 70 C158 56 170 54 176 58 C172 70 164 78 156 84 Z" fill="#3f6b4a"/>
+    <path d="M150 74 C146 96 128 112 84 112 C54 112 38 96 40 80 C42 66 66 54 100 56 C126 58 146 62 150 74 Z" fill="#d9ccaa"/>
+    <path d="M52 100 C70 112 120 114 146 96 C134 112 74 118 50 106 Z" fill="#8a6a45" opacity=".55"/>
+    <path d="M42 80 L22 66 L38 92 Z" fill="#4a3c2c"/>
+    <path d="M56 74 C84 62 128 64 148 78 C124 76 90 78 62 90 Z" fill="#8a6a45" opacity=".85"/>
+    <path d="M78 96 q10 6 22 0 M104 98 q10 6 22 0" fill="none" stroke="#8a6a45" stroke-width="1.6" opacity=".6"/>
+    <path d="M150 74 C160 62 160 46 148 38 C136 30 120 36 112 46 C104 56 112 68 122 66 C132 64 130 54 136 50" fill="none" stroke="#3f6b4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 52 C100 54 90 58 82 66 L90 72 C98 66 106 62 114 62 Z" fill="#d6b04a"/>
+    <circle cx="120" cy="42" r="2" fill="#2a2a20"/>
+    <path d="M70 66 q6 -6 12 -2 M84 62 q6 -6 12 -2" fill="none" stroke="#fdf6e3" stroke-width="1.4" opacity=".7"/>
+  </g>
+</svg>

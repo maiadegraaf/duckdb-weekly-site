@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Dabbling duck, tail up">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wc)">
+    <path d="M30 118 q20 6 40 0 t60 0 t60 0" fill="none" stroke="#fdf6e3" stroke-width="2" opacity=".55"/>
+    <path d="M62 134 q10 4 22 0" fill="none" stroke="#5f978a" stroke-width="2" opacity=".5"/>
+    <path d="M112 82 C108 66 110 52 116 38 L132 42 C130 54 134 68 142 84 Z" fill="#c9b68c"/>
+    <path d="M116 38 L124 22 L134 26 L132 42 Z" fill="#4a3c2c"/>
+    <path d="M60 92 C56 82 70 76 94 78 C116 80 138 78 150 82 C160 92 150 98 136 100 C108 104 66 104 60 92 Z" fill="#c9b68c"/>
+    <path d="M92 78 C116 80 138 78 150 82 C146 90 120 90 96 88 Z" fill="#8a6a45" opacity=".85"/>
+    <path d="M70 92 C62 98 58 108 58 122" fill="none" stroke="#3f6b4a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M58 118 L50 134 Q52 138 58 136 L66 124 Z" fill="#d6b04a"/>
+    <circle cx="62" cy="116" r="2" fill="#2a2a20"/>
+    <path d="M128 18 q4 -8 12 -4" fill="none" stroke="#fdf6e3" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <path d="M70 102 q-6 10 -4 18" fill="none" stroke="#fdf6e3" stroke-width="1.6" opacity=".5"/>
+  </g>
+</svg>

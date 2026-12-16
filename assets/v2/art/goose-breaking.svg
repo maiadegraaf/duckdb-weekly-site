@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Rust-red goose, neck stretched, calling">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="17" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wc)">
+    <ellipse cx="96" cy="158" rx="76" ry="7" fill="#c9bfa4" opacity=".5"/>
+    <path d="M84 122 L82 154 M108 122 L110 154" stroke="#c9742c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M66 156 h26 M96 156 h28" stroke="#c9742c" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M36 98 C34 80 60 70 94 70 C134 70 156 84 150 106 C144 126 100 134 66 130 C46 128 38 112 36 98 Z" fill="#b3432b"/>
+    <path d="M44 112 C60 128 110 132 144 114 C134 132 74 138 52 126 Z" fill="#7d2d1c" opacity=".55"/>
+    <path d="M40 92 L16 86 L30 106 Z" fill="#3a2a20"/>
+    <path d="M62 86 C90 76 130 78 148 94 C122 88 88 90 66 104 Z" fill="#7d2d1c" opacity=".85"/>
+    <path d="M70 108 q10 6 22 0 M96 110 q10 6 22 0" fill="none" stroke="#e9dcb8" stroke-width="1.6" opacity=".5"/>
+    <path d="M136 80 C150 62 158 40 164 22" fill="none" stroke="#8a2f1c" stroke-width="14" stroke-linecap="round"/>
+    <path d="M136 80 C150 62 158 40 164 22" fill="none" stroke="#b3432b" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <path d="M152 24 C152 10 164 4 176 10 C182 16 180 26 172 30 L162 32 Z" fill="#8a2f1c"/>
+    <path d="M160 14 C166 10 174 14 174 22 C170 28 162 26 160 20 Z" fill="#f6efe0"/>
+    <path d="M176 12 L196 14 Q198 20 192 22 L176 22 Z" fill="#d98a3a"/>
+    <path d="M176 22 L194 28 Q192 32 186 30 L176 26 Z" fill="#d98a3a"/>
+    <circle cx="170" cy="14" r="2" fill="#2a2a20"/>
+    <path d="M144 70 L150 60 L154 70" fill="none" stroke="#c7a23c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M186 6 l8 -4 M190 24 l8 4" stroke="#c7a23c" stroke-width="1.8" stroke-linecap="round" opacity="0"/>
+  </g>
+</svg>

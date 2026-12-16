@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Duck in flight">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wc)">
+    <path d="M10 118 q20 -4 40 0 M20 128 q16 -3 30 0" fill="none" stroke="#7fb3a3" stroke-width="2" opacity=".4"/>
+    <path d="M92 76 C84 50 74 26 56 10 C70 8 94 28 108 62 Z" fill="#8a6a45"/>
+    <path d="M92 76 C84 56 76 36 62 20 C74 22 90 38 100 64 Z" fill="#b99a6c" opacity=".7"/>
+    <path d="M60 14 L50 10 M66 22 L55 20 M72 32 L61 32" stroke="#5a4630" stroke-width="1.4" opacity=".6"/>
+    <path d="M100 82 C120 62 150 46 176 40 C168 56 140 80 112 92 Z" fill="#7a5c3c"/>
+    <path d="M116 78 C136 62 156 52 172 46" fill="none" stroke="#e9dcb8" stroke-width="2" opacity=".7"/>
+    <path d="M30 96 C34 76 66 66 98 70 C124 74 134 84 128 94 C118 108 70 112 44 108 C34 106 30 102 30 96 Z" fill="#c9b68c"/>
+    <path d="M36 92 C50 80 86 74 128 90 C120 78 80 66 46 80 Z" fill="#8a6a45" opacity=".8"/>
+    <path d="M32 98 L10 108 L22 90 Z" fill="#4a3c2c"/>
+    <path d="M118 84 C128 78 140 78 146 76 C152 72 164 74 170 78 C172 84 164 88 154 88 C146 90 140 96 128 96 Z" fill="#3f6b4a"/>
+    <path d="M168 78 L190 84 Q190 88 184 88 L170 86 Z" fill="#d6b04a"/>
+    <circle cx="160" cy="79" r="2" fill="#2a2a20"/>
+    <path d="M62 108 l-8 12 M70 108 l-4 14" stroke="#d98a3a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M96 78 C104 100 112 116 126 126 C112 124 92 108 84 84 Z" fill="#8a6a45" opacity=".6"/>
+  </g>
+</svg>

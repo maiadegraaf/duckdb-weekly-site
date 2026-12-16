@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Swimming mallard">
+  <defs>
+    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wc)">
+    <ellipse cx="100" cy="122" rx="86" ry="9" fill="#7fb3a3" opacity=".35"/>
+    <ellipse cx="100" cy="126" rx="62" ry="5" fill="#5f978a" opacity=".3"/>
+    <path d="M30 98 Q22 82 14 78 Q30 84 46 88 Z" fill="#4a3c2c" opacity=".9"/>
+    <path d="M28 96 C28 118 60 124 100 124 C140 124 160 116 164 100 C168 88 160 80 148 82 C130 84 80 78 52 84 C38 86 30 90 28 96 Z" fill="#c9b68c"/>
+    <path d="M52 84 C80 78 130 84 148 82 C160 80 168 88 164 100 C150 96 100 98 52 96 Z" fill="#8a6a45" opacity=".85"/>
+    <path d="M70 90 q8 6 16 0 M92 91 q8 6 16 0 M114 91 q8 6 16 0" fill="none" stroke="#5a4630" stroke-width="1.6" opacity=".6"/>
+    <path d="M96 98 L130 96 L132 102 L98 104 Z" fill="#f6efe0" opacity=".8"/>
+    <path d="M100 96 L128 94 L128 98 L102 100 Z" fill="#6a4a78" opacity=".7"/>
+    <path d="M150 88 C158 84 160 70 164 60 C168 50 178 44 188 48 C194 52 192 62 184 66 C176 70 176 80 176 98 C170 104 156 104 150 98 Z" fill="#c9b68c" opacity="0"/>
+    <path d="M150 90 C152 78 156 66 160 56 C166 42 182 38 190 46 C194 52 190 60 182 62 C176 66 176 76 176 96 C166 104 154 100 150 90 Z" fill="#3f6b4a"/>
+    <path d="M154 80 q10 4 22 2 l0 6 q-12 4 -23 0 Z" fill="#f6efe0"/>
+    <path d="M178 46 L198 50 Q199 55 194 57 L184 56 Z" fill="#d6b04a"/>
+    <circle cx="182" cy="48" r="2.2" fill="#2a2a20"/>
+    <circle cx="182.7" cy="47.3" r=".7" fill="#fff"/>
+    <path d="M150 90 C146 84 148 76 154 74 Q154 84 158 90 Z" fill="#6b4a33"/>
+    <path d="M20 118 q30 -5 60 0 t60 0 t50 -2" fill="none" stroke="#fdf6e3" stroke-width="2" opacity=".6"/>
+  </g>
+</svg>
