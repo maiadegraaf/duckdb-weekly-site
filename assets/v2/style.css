@@ -560,7 +560,7 @@ body.cond-night .pd-rain { opacity: var(--rain-op-night); background-image: var(
 .keyrow .kn { font-style: italic; color: var(--paper-edge); }
 .keyrow .ks { font-family: var(--font-sc); letter-spacing: var(--track-sc); }
 .keyrow :is(.kt, .koff) { font-style: italic; }
-.keyrow .koff { white-space: nowrap; }
+.keyrow .koff { white-space: nowrap; color: var(--paper-edge); }
 .keyrow:hover, .keyrow.hot { text-decoration-color: var(--paper-glow); }
 .keyrow:focus-visible { outline-color: var(--paper); }
 /* the leather book is the way in: bottom right, cream ring on focus like the close ribbon */

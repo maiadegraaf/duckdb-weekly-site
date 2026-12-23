@@ -1891,7 +1891,8 @@
     var tod = todName(), when = tod === 'day' ? 'in daylight' : 'at ' + tod;
     var forced = POND_FORCE !== null;
     var rain = forced ? POND_PARTS.indexOf('rain') >= 0 : obsLive === 'rain';
-    var pond = (rain ? 'rain over the pond ' : obsLive === 'dry' ? 'a dry pond ' : 'the pond ') + when;
+    var dry = forced ? POND_PARTS.indexOf('dry') >= 0 : obsLive === 'dry';
+    var pond = (rain ? 'rain over the pond ' : dry ? 'a dry pond ' : 'the pond ') + when;
     if (forced) return 'obs. — ' + pond;
     // Each clause names its own source: the weather is Amsterdam's, the hour is the reader's.
     if (obsLive) {
