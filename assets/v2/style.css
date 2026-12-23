@@ -1,120 +1,156 @@
 /* Field Notes v2. Every colour, size, spacing and duration comes from :root; see design/DESIGN.md. */
+@font-face { font-family: "Fell"; src: url('fonts/IMFeENrm28P.woff2') format('woff2'); font-style: normal; font-display: swap; }
+@font-face { font-family: "Fell"; src: url('fonts/IMFeENit28P.woff2') format('woff2'); font-style: italic; font-display: swap; }
+@font-face { font-family: "Fell SC"; src: url('fonts/IMFeENsc28P.woff2') format('woff2'); font-style: normal; font-display: swap; }
+
 :root {
-  /* paper and ink */
+  /* paper and the three inks: text, secondary, accent */
   --paper: #faf6ea;
-  --paper-sunk: #f3ecd8;
+  --paper-sunk: #e8dfc3;
+  --sink-shadow: inset 0 2px 4px rgba(58, 44, 20, .32), inset 0 0 0 1px rgba(58, 44, 20, .14);
   --paper-glow: #fdf6e3;
   --paper-edge: #c9bfa4;
-  --box-edge: #cfc49f;
-  --ink: #3a362c;
-  --ink-strong: #2e3a2e;
-  --ink-muted: #8a8066;
-  --ink-faint: #a39878;
-  --ink-latin: #7c7257;
-  --ink-note: #6b7a5c;
-  --ink-sub: #6b654f;
-  --ink-term: #5a5340;
-  --ink-term-head: #44513f;
-  --ink-label: #2e3f33;
-  --ink-title: #3d4f3f;
-
-  /* green family */
+  --paper-aged: #f5ecd3;
+  --ink: #2f3a2c;
+  --ink-2: #6b654f;
   --moss: #55684f;
-  --bark: #4a5540;
-  --fern: #5e7257;
+  --plate-line: #a39878;
+  --rule-line: rgba(74, 57, 34, .3);
   --code-bg: #30382e;
   --code-ink: #dde8d5;
 
-  /* pond */
-  --sand: #f0e6c8;
-  --water-top: #7fb3a3;
-  --water-deep: #5f978a;
-  --pond-shade: rgba(40, 80, 70, .25);
-  --shore-line: 38%;
+  /* pond: the painted stage set and its living layer */
+  --pond-ground: #3a3d2c;
+  --tissue: rgba(250, 246, 234, .22);
+  --pd-glow-a: rgba(255, 200, 116, .42);
+  --pd-glow-b: rgba(255, 190, 110, .12);
+  --pd-shift: rgba(255, 190, 120, .24);
+  --pd-glint-a: rgba(244, 222, 176, .8);
+  --pd-glint-b: rgba(230, 196, 140, .3);
+  --pd-shadow-a: rgba(20, 22, 14, .62);
+  --pd-shadow-b: rgba(20, 22, 14, .42);
+  --pd-hover: brightness(1.12) drop-shadow(0 0 5px rgba(255, 196, 120, .65));
+  --vista-lift: brightness(1.28) contrast(.96) saturate(1.06);
+  --vista-scrim: rgba(18, 22, 14, .5);
+  --key-line: rgba(253, 246, 227, .5);
+  --key-w: 560px;
+  --book-btn-w: 124px;
+  --tag-rot: -3deg;
+  --tag-tip: 26px;
+  --tag-deckle: polygon(0 50%, 11% 3%, 30% 0, 52% 2%, 75% 0, 100% 1%, 99% 52%, 100% 99%, 76% 100%, 50% 98%, 28% 100%, 11% 97%);
+  --twine: #a58a5a;
+  --scen-fns-w: 136px;
+  --pd-dim: rgba(26, 17, 10, .32);
+  --pd-lamp: rgba(255, 196, 120, .38);
+  --pd-t-haze: 290s;
+  --pd-t-far: 170s;
+  --pd-t-near: 113s;
+  --pd-t-glow: 13s;
+  --pd-t-shift: 37s;
+  --pd-t-wind: 7.1s;
+  --pd-t-drift: 260s;
+  --pd-t-leaf: 48s;
+  --pd-t-boil: 2.4s;
+  --pd-wave-op: .3;
+  --pd-wave-w: 3.2%;
+  --pd-t-dim: .8s;
+
+  /* pond conditions: the reader's hour tints the painting and Amsterdam rain streaks it (app.js sets body.cond-*) */
+  --tod-dawn-tint: rgba(205, 158, 225, .95);
+  --tod-dawn-op: .18;
+  --tod-dusk-tint: rgba(234, 126, 82, .9);
+  --tod-dusk-op: .34;
+  --tod-night-tint: rgba(22, 56, 132, .95);
+  --tod-night-op: .48;
+  --cond-tint: transparent;
+  --cond-tint-op: 0;
+  --moon-veil: rgba(45, 90, 200, .19);
+  --moon-op: 0;
+  --vista-lift-dawn: brightness(.82) contrast(.98) saturate(1.02);
+  --vista-lift-dusk: brightness(1.08) contrast(1.02) saturate(1.12);
+  --vista-lift-night: brightness(1) contrast(1.05) saturate(.62);
+  --rain-veil: rgba(96, 118, 136, .18);
+  /* two streak planes, warm-grey by day and slate by night; the far plane is shorter, dimmer and blurred */
+  --rain-fig-near: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240"><g stroke="rgb(220,215,200)" stroke-width="1.3" stroke-linecap="round"><line x1="18" y1="6" x2="18" y2="80" opacity=".9"/><line x1="62" y1="96" x2="62" y2="160" opacity=".55"/><line x1="98" y1="24" x2="98" y2="86" opacity=".7"/><line x1="40" y1="170" x2="40" y2="234" opacity=".4"/></g></svg>');
+  --rain-fig-far: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><defs><filter id="s"><feGaussianBlur stdDeviation=".35"/></filter></defs><g filter="url(%23s)" stroke="rgb(220,215,200)" stroke-width="1" stroke-linecap="round"><line x1="12" y1="10" x2="12" y2="42" opacity=".45"/><line x1="48" y1="70" x2="48" y2="108" opacity=".3"/><line x1="84" y1="24" x2="84" y2="58" opacity=".4"/><line x1="106" y1="120" x2="106" y2="150" opacity=".3"/><line x1="30" y1="140" x2="30" y2="176" opacity=".45"/><line x1="66" y1="162" x2="66" y2="192" opacity=".35"/></g></svg>');
+  --rain-fig-near-night: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240"><g stroke="rgb(200,205,215)" stroke-width="1.3" stroke-linecap="round"><line x1="18" y1="6" x2="18" y2="80" opacity=".9"/><line x1="62" y1="96" x2="62" y2="160" opacity=".55"/><line x1="98" y1="24" x2="98" y2="86" opacity=".7"/><line x1="40" y1="170" x2="40" y2="234" opacity=".4"/></g></svg>');
+  --rain-fig-far-night: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><defs><filter id="s"><feGaussianBlur stdDeviation=".35"/></filter></defs><g filter="url(%23s)" stroke="rgb(200,205,215)" stroke-width="1" stroke-linecap="round"><line x1="12" y1="10" x2="12" y2="42" opacity=".45"/><line x1="48" y1="70" x2="48" y2="108" opacity=".3"/><line x1="84" y1="24" x2="84" y2="58" opacity=".4"/><line x1="106" y1="120" x2="106" y2="150" opacity=".3"/><line x1="30" y1="140" x2="30" y2="176" opacity=".45"/><line x1="66" y1="162" x2="66" y2="192" opacity=".35"/></g></svg>');
+  --rain-size-near: 220px 400px;
+  --rain-size-far: 140px 200px;
+  --rain-fall: 1200px;
+  --rain-t: 2.1s;
+  --rain-tilt: -7deg;
+  --rain-op: .32;
+  --rain-op-night: .16;
+  --pd-rainring-t: 2.8s;
+  --pd-rainring-op: .4;
 
   /* accents */
   --red: #b3432b;
+  --sepia: #7a5b3c;
   --on-tab: #ffffff;
 
-  /* tab palette: one colour per kind of sighting */
-  --tab-index: var(--ink-muted);
-  --tab-feature: var(--fern);
+  /* tab colour by kind of sighting; the whole manila face takes it */
+  --tab-index: var(--ink-2);
+  --tab-feature: #5e7257;
   --tab-perf: #c08a3e;
   --tab-breaking: var(--red);
-  --tab-blog: #5a7d8c;
-  --tab-gloss: #6b6358;
-  --tab-more: #8a8f7a;
-
-  /* parchment tabs: category colours pulled toward paper */
-  --tabp-index: color-mix(in srgb, var(--tab-index) 20%, var(--manila));
-  --tabp-feature: color-mix(in srgb, var(--tab-feature) 28%, var(--manila));
-  --tabp-perf: color-mix(in srgb, var(--tab-perf) 34%, var(--manila));
-  --tabp-breaking: color-mix(in srgb, var(--tab-breaking) 36%, var(--manila));
-  --tabp-blog: color-mix(in srgb, var(--tab-blog) 28%, var(--manila));
-  --tabp-gloss: color-mix(in srgb, var(--tab-gloss) 22%, var(--manila));
-  --tabp-last: color-mix(in srgb, var(--tab-gloss) 12%, var(--manila));
+  --tab-blog: #4f6fa3;
+  --tab-ext: #3f8f86;
+  --tab-internals: #8a5a86;
+  --tab-gloss: #7a6552;
+  --tab-more: #b9a675;
+  --tint-idx: #989176;
+  --tint-sql: #8b9e7e;
+  --tint-perf: #ecb565;
+  --tint-goose: #df6f53;
+  --tint-blog: #8ea6d0;
+  --tint-ext: #6fbdb0;
+  --tint-internals: #b98bb4;
+  --tint-gloss: #a79179;
+  --tint-more: #e5d19c;
+  --tint-last: #d5b073;
+  --tab-tint: 62%;
   --tab-edge: var(--manila-edge);
-  --tab-ink: var(--ink-strong);
-  --tab-glint: rgba(253, 246, 227, .35);
-  --tab-sheen: linear-gradient(100deg, transparent 0%, var(--tab-glint) 45%, transparent 70%);
-  --filler-w: 44px;
-  --vignette-h: 380px;
-  --tab-skew: .8deg;
-  --tab-stripe-w: 9px;
-  --tab-worn: -2.5deg;
   --tab-worn-fade: .85;
   --r-torn-a: 1px 5px 3px 2px;
   --r-torn-b: 3px 2px 5px 1px;
-  --fs-tab-sc: 12px;
-  --fs-tab-narrow: 10px;
 
   /* translucent surfaces */
-  --veil: rgba(30, 42, 38, .55);
-  --label-bg: rgba(253, 246, 227, .92);
-  --ripple-ring: rgba(255, 255, 255, .7);
-  --tab-ring: rgba(255, 255, 255, .5);
+  --halo: rgba(30, 42, 38, .85);
   --shadow-soft: rgba(0, 0, 0, .25);
   --shadow-mid: rgba(0, 0, 0, .3);
   --shadow-deep: rgba(0, 0, 0, .45);
   --gutter-shade: rgba(0, 0, 0, .3);
-
-  /* shadows */
-  --sh-pond: inset 0 -30px 50px var(--pond-shade);
-  --sh-icon: 0 2px 6px var(--shadow-soft);
-  --sh-book: 0 18px 50px var(--shadow-deep);
-  --sh-close: 0 2px 8px var(--shadow-mid);
-  --sh-tab: 1px 1px 3px var(--shadow-mid);
-  --sh-tab-active: 2px 2px 5px var(--shadow-deep);
-  --sh-gutter-left: inset -14px 0 18px -14px var(--gutter-shade);
-  --sh-gutter-right: inset 14px 0 18px -14px var(--gutter-shade);
-
-  /* type */
-  --font-body: Georgia, "Times New Roman", serif;
-  --font-code: Menlo, Consolas, monospace;
-  --font-note: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --scribble-tilt: -.7deg;
-  --paper-aged: #f5ecd3;
   --age-edge: rgba(150, 115, 60, .13);
   --age-spine: rgba(120, 90, 45, .15);
-  --box-fill: rgba(243, 236, 216, .4);
-  --box-line: rgba(74, 57, 34, .3);
-  --fs-reeds: 36px;
-  --fs-cover: 26px;
+  --paper-veil: rgba(250, 246, 234, .38);
+
+  /* shadows */
+  --sh-tab: 1px 1px 3px var(--shadow-mid);
+  --sh-tab-active: 2px 2px 5px var(--shadow-deep);
+  --sh-book: 0 24px 60px var(--shadow-deep), 0 6px 14px var(--shadow-mid);
+  --sh-gutter-left: inset -14px 0 18px -14px var(--gutter-shade);
+  --sh-gutter-right: inset 14px 0 18px -14px var(--gutter-shade);
+  --sh-halo: 0 0 var(--sp-1h) var(--halo), 0 0 var(--sp-2h) var(--halo), 0 0 var(--sp-4) var(--halo);
+
+
+  /* type: five sizes, IM Fell for the page and Fell SC for true small caps */
+  --font-body: "Fell", Georgia, "Times New Roman", serif;
+  --font-sc: "Fell SC", "Fell", Georgia, serif;
+  --font-code: Menlo, Consolas, monospace;
+  --fs-display: 30px;
   --fs-title: 20px;
-  --fs-close: 16px;
-  --fs-nav: 13px;
-  --fs-body: 12.5px;
-  --fs-note: 11.5px;
-  --fs-small: 11px;
-  --fs-sect: 10.5px;
-  --fs-micro: 10px;
-  --fs-tab: 9px;
+  --fs-lead: 16px;
+  --fs-body: 14px;
+  --fs-small: 12px;
   --lh-body: 1.5;
-  --lh-tight: 1.45;
-  --track-caps: 1.2px;
-  --track-sect: 1px;
-  --track-name: .3px;
-  --track-tab: .5px;
+  --lh-tight: 1.35;
+  --lh-code: 1.2;
+  --track-sc: .08em;
+  --track-wide: .3em;
+  --track-name: .02em;
+  --scribble-tilt: -.7deg;
 
   /* spacing steps */
   --sp-1: 2px;
@@ -139,98 +175,147 @@
   --r-sm: 4px;
   --r-md: 8px;
   --r-lg: 14px;
-  --r-pond: 16px;
-  --r-tab: 7px;
-  --r-icon: 12px;
-  --r-spine: 6px;
 
   /* layout */
+  --wrap-w: 1100px;
+  --plate-chrome: 190px;
+  --plate-max-h: calc(var(--page-base-h) - var(--pad-t) - var(--pad-b) - var(--plate-chrome));
+  --rec-plate-h: calc(var(--page-base-h) * .25);
+  --rec-plate-h-roomy: calc(var(--page-base-h) * .36);
+  --rule-w: 60px;
   --book-max-h: 800px;
   --book-vh: 90vh;
-  --book-vw: 96vw;
+  --book-vw: calc(100vw - var(--sp-12) * 5);
   --page-ratio: .667;
-  --tab-h-max: 84px;
   --pages: 2;
   --page-base-w: 480px;
   --page-base-h: 720px;
-  --tab-overlap: 4px;
-  --margin-out: 40px;
-  --margin-in: 34px;
+  --margin-out: 48px;
+  --margin-in: 40px;
+  --pad-t: 34px;
+  --pad-b: 38px;
   --narrow-base-w: 324px;
   --narrow-base-h: 486px;
-  --narrow-plate-w: 160px;
+  --narrow-margin-out: 30px;
+  --narrow-margin-in: 26px;
+  --narrow-pad: 24px;
+  --stamp-w: 110px;
   --narrow-stamp-w: 70px;
-  --narrow-vignette-h: 130px;
-  --folio-l: var(--sp-8);
+  --pond-aspect: 2.4;
+  --tab-adhere: 10px;
+  --tab-out: 30px;
+  --tab-h: 74px;
+  --tab-crease: rgba(60, 40, 15, .45);
+  --tab-fold-shade: rgba(60, 40, 15, .2);
+  --tab-face-veil: rgba(250, 246, 234, .38);
+  --tab-shadow: 1px 1px 2px rgba(20, 12, 4, .4);
+  --flag-font: 12px;
+  --flag-nudge: 3px;
+  --stack-w: 16px;
+  --stack-pitch: 2.5px;
+  --stack-paper: color-mix(in srgb, var(--paper) 80%, var(--paper-edge));
+  --stack-line: rgba(90, 70, 40, .2);
+  --stack-near: rgba(90, 70, 40, 0);
+  --stack-far: rgba(90, 70, 40, .12);
+  --tab-reach: 74px;
+  --tab-depth0: 0px;
+  --brass: #c9a35c;
+  --glass-w: 44px;
+  --t-pan: .7s;
+  --t-glass-hint: 2.8s;
+  --pd-leaf-a-op: .8;
+  --pd-boil-op: .5;
+  --pd-dboil-op: .9;
+  --pd-pool-mask: radial-gradient(closest-side, #000 35%, transparent);
+  --pocket-liner-inset: 0 30% 78% 30%;
+  --photo-w: 90%;
+  --jar-w: 52px;
+  --jar-w-page: 64px;
+  --jar-gap: 47px;
+  --bank-l: 20px;
+  --bank-r: 133px;
+  --bank-b: 16px;
+  --bank-h: 32px;
+  --bank-cap-ink: #e8dfc3;
+  --bank-cap-shade: 0 0 var(--sp-2) rgba(30, 42, 38, .75);
+  /* dark stops rather than mix-blend-mode: the foot's stacking contexts silently drop the blend and it lightens the pond */
+  --bank-wash:
+    radial-gradient(28% 74% at 9% 42%, rgba(16, 14, 7, .5), transparent 72%),
+    radial-gradient(38% 74% at 72% 42%, rgba(16, 14, 7, .46), transparent 72%),
+    linear-gradient(to bottom, rgba(30, 28, 16, .42) 0%, rgba(30, 28, 16, .38) 52%, rgba(30, 28, 16, 0) 100%);
+  --bank-edge: polygon(0 34%, 4% 16%, 9% 30%, 16% 10%, 23% 26%, 30% 8%, 38% 22%, 46% 6%, 54% 20%, 62% 9%, 70% 24%, 78% 11%, 86% 26%, 93% 14%, 100% 28%, 100% 100%, 0 100%);
+  --bank-fade: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  --flip-deg: 180deg;
+  --squiggle: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 10" preserveAspectRatio="none"><path fill="white" d="M2 6.7 C 26 3.4, 50 7, 76 4.8 C 94 3.4, 108 4.8, 117 4.2 C 117.8 4.9, 117.3 6, 115 6.3 C 101 7.9, 88 6.2, 70 7.4 C 48 8.9, 23 7.4, 4 7.2 C 2.6 7.1, 2 6.9, 2 6.7 Z"/></svg>');
+  --pd-rip-op: .95;
+  --pd-t-wake: 5.3s;
+  --pd-wake-skew: -1.7s;
+  --pd-t-bob: 6.4s;
+  --pd-bob-skew: -2.3s;
+  --pd-bob-y: -2px;
+  --pd-bob-rot: .6deg;
+  --pd-rip-stagger: .8s;
+  --folio-l: calc(var(--tab-reach) + var(--stack-w));
   --folio-t: var(--sp-8);
   --folio-b: var(--sp-8);
-  --folio-r: calc(var(--tab-w) - var(--tab-overlap) + var(--sp-4));
+  --folio-r: calc(var(--tab-reach) + var(--stack-w));
   --folio-y: calc(var(--folio-t) + var(--folio-b));
   --folio-x: calc(var(--folio-l) + var(--folio-r));
   --stage-h: min(calc(var(--book-max-h) - var(--folio-y)), calc(var(--book-vh) - var(--folio-y)), calc((var(--book-vw) - var(--folio-x)) / (var(--pages) * var(--page-ratio))));
-  --pond-w: 960px;
-  --pond-aspect: 2.4;
-  --pond-aspect-narrow: 1.05;
-  --tab-w: 40px;
-  --font-tab: "American Typewriter", "Courier New", Courier, monospace;
+  --runout-max: 150px;
+  --num-lift: 20px;
+  --cap-lift: 44px;
+  --ribbon-w: 30px;
+  --ribbon-h: 76px;
+  --note-line: 28px;
 
   /* leather folio and kraft notebook */
   --leather: #7a4626;
+  --shade-warm: #2b1a0c;
   --leather-hi: #8f5a30;
   --leather-deep: #5a3520;
   --leather-tool: #6b4026;
+  --leather-line: rgba(30, 14, 4, .35);
   --stitch: #d9b98b;
   --kraft: #e3cf9b;
   --kraft-ink: #4a3922;
   --kraft-rule: #a98757;
   --manila: #dcc48e;
   --manila-edge: #a8854c;
-  --tab-gap: 5px;
-  --tab-tuck: 0px;
-  --close-size: 32px;
-  --close-off: -14px;
-  --termbox-bottom: 22px;
-  --runout-max: 150px;
-  --label-lift: -20px;
-  --ripple-drop: -6px;
-  --page-min: 220px;
-  --perspective: 1400px;
-  --duck-big: 100px;
-  --duck-mid: 80px;
-  --duck-small: 62px;
-  --plate-w: 290px;
-  --stamp-w: 130px;
-  --label-max: 140px;
-  --label-max-narrow: 84px;
-  --label-max-crowd: 84px;
-  --icon-w: 72px;
-  --icon-w-narrow: 56px;
-  --cover-art-w: 110px;
-  --blur: 2px;
+  --card-reveal: .7;
+  --card-label-x: 17.4%;
+  --card-label-y: 24%;
+  --card-label-w: 65%;
+  --card-label-h: 40%;
 
   /* textures (images, not colours) */
   --tex-leather: url('art/leather.jpg');
   --tex-kraft: url('art/kraft.jpg');
   --tex-paper: url('art/paper.jpg');
   --tex-manila: url('art/tab-manila.jpg');
-  --tex-card: url('art/pocket-card.png');
-  --paper-veil: rgba(250, 246, 234, .38);
-  --reflect: rgba(50, 66, 52, .3);
-  --ripple-aspect: 7;
-  --lift: 4px;
-  --card-reveal: .7;
-  --card-label-x: 17.4%;
-  --card-label-y: 24%;
-  --card-label-w: 65%;
-  --card-label-h: 36%;
-  --pen-len: calc(var(--stage-h) * .55);
-  --sleeve-h: calc(var(--stage-h) * .2);
+  --tex-card: url('art/pocket-card-v3.png');
+  --tex-tool-rule: url('art/tooling-rule-9slice.png');
+  --tex-tool: url('art/tooling-9slice.png');
+  --tool-w: 20px;
+  --tool-w-corner: 64px;
 
   /* motion */
   --t-fast: .15s;
   --t-ripple: .2s;
   --t-open: .3s;
-  --t-flip: .45s;
+  --t-lift: .8s;
+  --t-none: 0s;
+
+  /* the tipped-in predict card, its paper guard and the hairlines on cuts */
+  --card-sheet: #f7efd9;
+  --card-edge: #d6cba8;
+  --card-shade: rgba(47, 58, 44, .14);
+  --card-shade-clear: rgba(47, 58, 44, 0);
+  --sh-card: 0 var(--sp-1) var(--sp-2) var(--shadow-soft);
+  --card-ease: cubic-bezier(.35, .75, .25, 1);
+  --perspective-card: 1300px;
+  --verdict-min: 140px;
+  --bw-hair: .5px;
 }
 
 /* shell */
@@ -240,107 +325,273 @@ body {
   background: var(--paper-glow);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-synthesis: none;
   line-height: var(--lh-body);
 }
-.wrap { max-width: var(--pond-w); margin: 0 auto; padding: var(--sp-9) var(--sp-5); }
-.pond-title { font-size: var(--fs-cover); font-weight: 700; color: var(--ink-title); margin: 0; }
-.pond-weather { font-size: var(--fs-note); color: var(--ink-sub); font-style: italic; margin: calc(-1 * var(--sp-3)) 0 var(--sp-5); }
-.pond-sub { font-size: var(--fs-body); color: var(--ink-muted); font-style: italic; margin: var(--sp-1) 0 var(--sp-5); }
-.hint { text-align: center; font-size: var(--fs-small); color: var(--moss); margin-top: var(--sp-3); font-style: italic; }
+:focus-visible { outline: var(--bw-ring) solid var(--moss); outline-offset: var(--sp-1); }
+button { font-family: inherit; }
+b, h1, h2, h3 { font-weight: 400; }
+.sc { font-family: var(--font-sc); letter-spacing: var(--track-sc); font-style: normal; }
+.rule { width: var(--rule-w); border: 0; border-top: var(--bw-1) solid var(--plate-line); margin: var(--sp-6) auto; }
 
-/* pond */
-/* the image is cover-fitted, so vertical positions set by JS match the picture at any width */
-.pond {
-  position: relative;
-  aspect-ratio: var(--pond-aspect);
-  border-radius: var(--r-pond);
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--paper-glow) 0%, var(--sand) var(--shore-line), var(--water-top) var(--shore-line), var(--water-deep) 100%);
-  box-shadow: var(--sh-pond);
+/* entry page: the pond fills the viewport (sized and centred on the focal zone in buildPond), title, key and book button are set on the painting */
+.vista { position: fixed; inset: 0; overflow: hidden; background: var(--pond-ground); cursor: grab; touch-action: pan-y; }
+.vista > .pond { position: absolute; aspect-ratio: auto; filter: var(--vista-lift); }
+.vscrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity var(--t-fast); background: linear-gradient(var(--vista-scrim), transparent 26%), linear-gradient(to top, var(--vista-scrim), transparent 34%); }
+.vtitle { position: absolute; top: var(--sp-12); left: 0; right: 0; z-index: 2; text-align: center; color: var(--paper-glow); text-shadow: var(--sh-halo); pointer-events: none; transition: opacity var(--t-fast); }
+.pond-title { font-size: var(--fs-display); text-transform: uppercase; letter-spacing: var(--track-wide); margin: 0; padding-left: var(--track-wide); }
+.pond-sub { font-size: var(--fs-lead); font-style: italic; margin: 0; }
+/* the bug jar stands on the bank beside the field guide; one olive wash grounds both and the two captions share a baseline */
+.bugjar-pond { position: absolute; bottom: var(--foot-lift); right: calc(var(--book-btn-w) + var(--jar-gap)); z-index: 3; pointer-events: auto; }
+.bugjar-pond::before { content: ""; position: absolute; left: calc(-1 * var(--bank-l)); right: calc(-1 * var(--bank-r)); bottom: calc(-1 * var(--bank-b)); height: var(--bank-h); z-index: -1; pointer-events: none; background: var(--bank-wash); clip-path: var(--bank-edge); -webkit-mask-image: var(--bank-fade); mask-image: var(--bank-fade); }
+.bugjar-pond:focus-visible { outline-color: var(--paper); }
+.bugjar-pond .jar-cap { position: absolute; top: calc(100% + var(--sp-2)); left: calc(-1 * var(--bank-l)); right: calc(-1 * var(--bank-l)); margin: 0; }
+.vfoot .jar-cap { color: var(--bank-cap-ink); text-shadow: var(--bank-cap-shade); }
+.jar-cap.bookcap { position: absolute; right: calc(var(--sp-12) + var(--sp-4)); width: var(--book-btn-w); top: calc(100% - var(--foot-lift) + var(--sp-2)); margin: 0; text-align: center; pointer-events: none; }
+.vfoot .bookbtn, .vfoot .bookbtn:hover, .vfoot .bookbtn:focus-visible { filter: drop-shadow(var(--bw-1) 0 0 var(--leather-deep)) drop-shadow(0 var(--bw-1) 0 var(--leather-deep)); transform: rotate(var(--tag-rot)); }
+.vfoot { --foot-lift: var(--sp-8); position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-12); padding: var(--foot-lift) var(--sp-12); pointer-events: none; transition: opacity var(--t-fast); }
+/* on squarer windows the painting's bank sits higher, so the book and tag rise to stay on it */
+@media (max-aspect-ratio: 8/5) { .vfoot { --foot-lift: calc(var(--sp-8) + var(--sp-12) + var(--sp-4)); } }
+body:has(.overlay.open) :is(.vtitle, .vfoot, .vscrim) { opacity: 0; }
+.duck.cropped { pointer-events: none; }
+/* the vista pans by drag and arrow keys; field glasses at an edge say there is more pond that way */
+.vista.grabbing, .vista.grabbing * { cursor: grabbing; user-select: none; }
+.vista > .pond.easing { transition: left var(--t-pan) ease-in-out; }
+.glasses { position: absolute; top: 50%; z-index: 3; width: var(--glass-w); padding: 0; border: 0; background: none; color: var(--brass); opacity: .8; cursor: pointer; transform: translateY(-50%); filter: drop-shadow(0 0 var(--sp-1h) var(--halo)); transition: opacity var(--t-fast); }
+.glasses:hover, .glasses:focus-visible { opacity: 1; }
+.glasses[hidden] { display: none; }
+.glasses.l { left: var(--sp-6); }
+.glasses.r { right: var(--sp-6); }
+.glasses svg { display: block; width: 100%; height: auto; }
+.glasses.r svg { transform: scaleX(-1); }
+@keyframes glass-breathe { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+.glasses.hint { animation: glass-breathe var(--t-glass-hint) ease-in-out 1; }
+body:has(.overlay.open) .glasses { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) and (min-width: 0) { .vista > .pond.easing { transition: none; } .glasses.hint { animation: none; } }
+
+/* a tipped-in plate: square corners, an impression line outside the picture */
+.plateframe { position: relative; margin: 0 auto; padding: var(--sp-4); background: var(--paper); border: var(--bw-1) solid var(--plate-line); }
+.plateframe img { display: block; width: 100%; height: auto; }
+.platecap { margin: var(--sp-4) 0 0; text-align: center; font-size: var(--fs-small); color: var(--ink-2); line-height: var(--lh-tight); }
+.platecap .sc { color: var(--ink); }
+.upright { font-style: normal; }
+
+/* pond: a painted stage set with the week's birds placed in stage fractions (pure.pondCompose), so it is resolution-free */
+.pond, .scene { position: relative; aspect-ratio: var(--pond-aspect); overflow: hidden; isolation: isolate; contain: layout paint; background: var(--pond-ground); }
+.pond > *, .scene > * { position: absolute; }
+.pd-bg { left: 0; top: 0; width: 100%; display: block; pointer-events: none; }
+.pd-glow { z-index: 2; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(closest-side, var(--pd-glow-a), var(--pd-glow-b) 50%, transparent 75%); }
+.pd-shift { inset: 0; z-index: 3; background: linear-gradient(100deg, transparent 30%, var(--pd-shift) 50%, transparent 70%); mix-blend-mode: soft-light; opacity: 0; pointer-events: none; }
+.pd-mist { width: 200%; transform: translateY(-50%); background-repeat: repeat-x; background-size: 50% 100%; pointer-events: none; }
+.pd-mist.high { z-index: 3; height: 24%; background-image: url('art/pond/mist-far.webp'); opacity: .55; }
+.pd-mist.far { z-index: 6; height: 20%; background-image: url('art/pond/mist-far.webp'); }
+.pd-mist.near { z-index: 80; height: 22%; background-image: url('art/pond/mist-near.webp'); opacity: .8; }
+.pd-glint { z-index: 7; height: .5%; border-radius: 50%; opacity: .15; pointer-events: none;
+  background: radial-gradient(closest-side, var(--pd-glint-a), var(--pd-glint-b) 60%, transparent); }
+.pd-patch { z-index: 4; pointer-events: none; }
+/* painted highlights sit above the water patch and below leaves, mist, reeds and every bird; the first variant is the still frame */
+.pd-boils { left: 0; top: 0; width: 100%; z-index: 5; opacity: var(--pd-boil-op); pointer-events: none; display: grid; }
+.pd-boil, .pd-rip-hand { grid-area: 1 / 1; width: 100%; display: block; opacity: calc(1 - min(var(--boil-i, 0), 1)); }
+/* haze lightens and desaturates far birds but takes little contrast, so they stay clear-but-lighter; --haze is set per bird, so the filter cannot live in one custom property on .pond */
+:is(.pd-dboils, .pd-sprite, .pd-ripset) { filter: brightness(calc(.92 + var(--haze) * .02)) contrast(calc(1 - var(--haze) * .08)) saturate(calc(.9 - var(--haze) * .2)) sepia(calc(var(--haze) * .1)); }
+/* a pool of the same highlights over each swimming bird, cut from the stage's own layers so it lines up with the water; the bird's haze keeps far pools quiet */
+.pd-dboils {
+  z-index: 5; display: grid; opacity: var(--pd-dboil-op); pointer-events: none;
+  -webkit-mask-image: var(--pd-pool-mask);
+  mask-image: var(--pd-pool-mask);
 }
-.pond-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.pond-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: italic; color: var(--ink-label); }
-/* ducks are stationary; JS sets left, top and width from the waterline */
+.pd-dboil { grid-area: 1 / 1; background-repeat: no-repeat; background-size: var(--bg-w) var(--bg-h); background-position: var(--bg-x) var(--bg-y); opacity: calc(1 - min(var(--boil-i, 0), 1)); }
+.pd-reed { z-index: 90; transform-origin: var(--root) 100%; pointer-events: none; }
+.pd-reed img { display: block; width: 100%; }
+.pd-reed.mirror img { transform: scaleX(-1); }
+.pond-empty { inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; font-style: italic; color: var(--paper-glow); text-shadow: var(--sh-halo); }
 .duck {
   position: absolute;
   cursor: pointer;
   border: 0;
   background: none;
   padding: 0;
-  transition: transform var(--t-ripple);
 }
-.duck img { display: block; width: 100%; height: auto; }
-.duck img.flip { transform: scaleX(-1); }
-.duck:hover, .duck:focus-visible { transform: translateY(calc(-1 * var(--lift))); }
-.duck:hover .ripple, .duck:focus-visible .ripple { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
 .duck:focus-visible { outline: none; }
-.duck:focus-visible .ducklabel { outline: var(--bw-ring) solid var(--ink-label); }
-/* faint ellipse straddling the cut edge: reflection plus ripple */
-.ripple {
+.pd-drift, .pd-flip { position: relative; width: 100%; height: 100%; }
+.pd-flip.mirror { transform: scaleX(-1); }
+.pd-sprite { position: relative; display: block; width: 100%; z-index: 2; transition: filter var(--t-ripple); }
+.duck:hover .pd-sprite, .duck.hot .pd-sprite, .duck:focus-visible .pd-sprite { filter: var(--pd-hover); }
+.pd-refl { position: absolute; left: 0; width: 100%; top: calc(var(--anchor) - 1%); z-index: 1; pointer-events: none; }
+/* each ripple is three painted hands cross-faded like the water highlights, offset per duck; the group takes the same haze as the bird */
+.pd-ripset { position: absolute; left: -30%; width: 160%; top: calc(var(--anchor) - 18%); display: grid; opacity: var(--pd-rip-op); pointer-events: none; }
+.pd-ripset.back { z-index: 0; }
+.pd-ripset.front { z-index: 4; }
+/* key light is upper left, so a standing bird's shadow falls short and to the lower right */
+.pd-shadow { position: absolute; left: 24%; width: 96%; height: 8%; top: calc(var(--anchor) - 4%); border-radius: 50%; z-index: 1; transform: skewX(-28deg);
+  background: radial-gradient(closest-side, var(--pd-shadow-a), var(--pd-shadow-b) 55%, transparent 80%); }
+.pd-tuft { position: absolute; z-index: 3; left: 54%; width: 35%; bottom: -5%; transform-origin: 50% 100%; pointer-events: none;
+  mask-image: linear-gradient(to bottom, var(--ink) 55%, transparent 95%); }
+.ducknum {
   position: absolute;
+  top: calc(-1 * var(--num-lift));
   left: 50%;
-  top: 100%;
-  width: 104%;
-  aspect-ratio: var(--ripple-aspect);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, var(--reflect) 0%, transparent 72%);
-  box-shadow: 0 0 0 var(--bw-1) var(--ripple-ring);
-  opacity: .5;
+  transform: translateX(-50%);
+  font-size: var(--fs-lead);
+  font-style: italic;
+  line-height: 1;
+  color: var(--paper-glow);
+  text-shadow: var(--sh-halo);
   pointer-events: none;
-  transition: opacity var(--t-ripple), transform var(--t-ripple);
 }
-.ducklabel {
+.duckcap {
   position: absolute;
-  top: var(--label-lift);
+  top: calc(-1 * var(--cap-lift));
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  max-width: var(--label-max);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--ink-label);
-  background: var(--label-bg);
-  border-radius: var(--r-md);
   padding: var(--sp-1) var(--sp-4);
+  background: var(--paper-glow);
+  border: var(--bw-1) solid var(--plate-line);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-style: italic;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity var(--t-ripple);
 }
-.pond.crowd .ducklabel { max-width: var(--label-max-crowd); }
-.duck.sky .ducklabel { top: auto; bottom: var(--label-lift); }
-.bookicon {
-  position: absolute;
-  right: var(--sp-6);
-  bottom: var(--sp-6);
-  cursor: pointer;
-  border: 0;
-  background: var(--label-bg);
-  border-radius: var(--r-icon);
-  padding: var(--sp-4) var(--sp-5) var(--sp-2h);
-  box-shadow: var(--sh-icon);
-  transition: transform var(--t-fast);
-}
-.bookicon:hover { transform: scale(1.1); }
-.bookicon img { display: block; width: var(--icon-w); height: auto; margin: 0 auto; }
-.bookicon .lbl { display: block; font: var(--fs-micro) var(--font-body); color: var(--moss); margin-top: var(--sp-1); }
+.duck:hover .duckcap, .duck.hot .duckcap, .duck:focus-visible .duckcap { opacity: 1; }
 
-/* overlay and book */
+/* pond motion: one shared wind, unrelated periods per family, transforms and opacity only; held in place, never reset */
+@keyframes pd-slide { from { transform: translate(0, -50%); } to { transform: translate(-50%, -50%); } }
+@keyframes pd-slide-back { from { transform: translate(-50%, -50%); } to { transform: translate(0, -50%); } }
+@keyframes pd-breathe { from { opacity: .75; } to { opacity: 1; } }
+@keyframes pd-shift { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes pd-wind { 0%, 100% { transform: rotate(calc(var(--amp) * -.35deg)); } 32% { transform: rotate(calc(var(--amp) * 1deg)); } 58% { transform: rotate(calc(var(--amp) * -.1deg)); } 76% { transform: rotate(calc(var(--amp) * .4deg)); } }
+@keyframes pd-glint { 0%, 100% { opacity: .08; transform: translateX(0); } 50% { opacity: .4; transform: translateX(var(--dx)); } }
+.pond.live .pd-mist.high { animation: pd-slide var(--pd-t-haze) linear infinite; }
+.pond.live .pd-mist.far { animation: pd-slide var(--pd-t-far) linear infinite; }
+.pond.live .pd-mist.near { animation: pd-slide-back var(--pd-t-near) linear infinite; }
+.pond.live .pd-glow { animation: pd-breathe var(--pd-t-glow) ease-in-out infinite alternate; }
+.pond.live .pd-shift { animation: pd-shift var(--pd-t-shift) ease-in-out infinite; }
+.pond.live .pd-reed, .pond.live .pd-tuft { --amp: .7; animation: pd-wind var(--pd-t-wind) ease-in-out infinite; animation-delay: var(--phase, var(--t-none)); }
+.pond.live .pd-glint { animation: pd-glint var(--p) ease-in-out infinite; animation-delay: var(--d); }
+.pond.live .drifting { animation: pd-drift var(--pd-t-drift) var(--drift-delay) 1 both; will-change: transform; }
+/* three highlight variants a third of a cycle apart: each fades up and down over two steps, so one is always full */
+@keyframes pd-boil { 0%, 100% { opacity: 0; } 33.34% { opacity: 1; } 66.67% { opacity: 0; } }
+/* each swimming bird's wake breathes in size and strength on its own beat, so every duck's water visibly moves, not only the drifter's */
+@keyframes pd-wake { 0%, 100% { transform: scale(.96, .92); opacity: calc(var(--pd-rip-op) * .7); } 50% { transform: scale(1.06, 1.08); opacity: var(--pd-rip-op); } }
+/* every swimming bird rocks on the water about its waterline (individual properties, so the mirrored flip transform is untouched) */
+@keyframes pd-bob { 0%, 100% { translate: 0 0; rotate: calc(var(--pd-bob-rot) * -1); } 50% { translate: 0 var(--pd-bob-y); rotate: var(--pd-bob-rot); } }
+.pond.live .floats .pd-flip { transform-origin: 50% var(--anchor); animation: pd-bob var(--pd-t-bob) ease-in-out infinite; animation-delay: calc(var(--bob-n, 0) * var(--pd-bob-skew)); }
+.pond.live .pd-ripset { animation: pd-wake var(--pd-t-wake) ease-in-out infinite; animation-delay: calc(var(--rip-n, 0) * var(--pd-wake-skew)); }
+.pond.live .pd-boil, .pond.live .pd-dboil, .pond.live .pd-rip-hand { opacity: 0; animation: pd-boil calc(var(--pd-t-boil) * 3) linear infinite; animation-delay: calc(var(--pd-t-boil) * var(--boil-i, 0) * -1 - var(--pd-rip-stagger) * var(--rip-n, 0)); }
+/* below the far mist (z 6) so the leaves sit in the haze of the tree band they fall from */
+.pd-leaf { position: absolute; z-index: 5; opacity: 0; pointer-events: none; }
+.pd-leaf-art { display: block; width: 100%; height: auto; filter: sepia(.3) saturate(1.2); }
+/* a leaf falls in the first 10% of the cycle, touches mid water and squashes flat (the lily pads' foreshortening), drifts a short way and fades; the two leaves run half a cycle apart */
+@keyframes pd-leaf {
+  0% { opacity: 0; transform: translate(0, 0) scaleY(1); }
+  2% { opacity: var(--pd-leaf-a-op); }
+  10% { opacity: var(--pd-leaf-a-op); transform: translate(var(--lx), var(--ly)) scaleY(1); }
+  11.5% { opacity: var(--pd-leaf-a-op); transform: translate(var(--lx), var(--ly)) scaleY(.62); }
+  13% { opacity: var(--pd-leaf-a-op); transform: translate(var(--lx), var(--ly)) scaleY(.32); animation-timing-function: linear; }
+  70% { opacity: var(--pd-leaf-a-op); transform: translate(calc(var(--lx) + var(--ex)), var(--ly)) scaleY(.32); }
+  78%, 100% { opacity: 0; transform: translate(calc(var(--lx) + var(--ex) * 1.1), var(--ly)) scaleY(.32); }
+}
+@keyframes pd-leaf-turn {
+  0% { transform: rotate(-22deg); }
+  2% { transform: rotate(22deg); }
+  4% { transform: rotate(-17deg); }
+  6% { transform: rotate(12deg); }
+  8% { transform: rotate(-6deg); }
+  10% { transform: rotate(0deg); }
+  11.5% { transform: rotate(calc(var(--leaf-rest) * .5)); }
+  13% { transform: rotate(var(--leaf-rest)); }
+  14% { transform: rotate(calc(var(--leaf-rest) + 4deg)); }
+  15.2% { transform: rotate(calc(var(--leaf-rest) - 3deg)); }
+  16.5% { transform: rotate(var(--leaf-rest)); }
+  40% { transform: rotate(calc(var(--leaf-rest) + 6deg)); }
+  70%, 100% { transform: rotate(calc(var(--leaf-rest) - 6deg)); }
+}
+.pond.live .pd-leaf { animation: pd-leaf var(--pd-t-leaf) ease-in-out infinite; animation-delay: var(--leaf-delay); will-change: transform, opacity; }
+.pond.live .pd-leaf-art { animation: pd-leaf-turn var(--pd-t-leaf) ease-in-out infinite; animation-delay: var(--leaf-delay); }
+/* one faint ring at touchdown, about twice the leaf's length, gone in 2.5s */
+@keyframes pd-wavelet {
+  0%, 10% { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+  10.8% { opacity: var(--pd-wave-op); }
+  12.5% { opacity: calc(var(--pd-wave-op) * .6); }
+  15.2%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+}
+.pd-wavelet { z-index: 5; width: var(--pd-wave-w); opacity: 0; transform: translate(-50%, -50%) scale(.9); pointer-events: none; }
+.pd-wavelet img { display: block; width: 100%; }
+.pond.live .pd-wavelet { animation: pd-wavelet var(--pd-t-leaf) ease-out infinite; animation-delay: var(--leaf-delay); }
+.pond.held, .pond.held * { animation-play-state: paused !important; }
+
+/* pond conditions: one tint veil over the whole painting; the book overlay sits above it, so night dims the pond, never the paper */
+.pond::after { content: ''; position: absolute; inset: 0; z-index: 120; background: var(--cond-tint); opacity: var(--cond-tint-op); mix-blend-mode: multiply; pointer-events: none; }
+body.cond-dawn { --cond-tint: var(--tod-dawn-tint); --cond-tint-op: var(--tod-dawn-op); --vista-lift: var(--vista-lift-dawn); }
+body.cond-dusk { --cond-tint: var(--tod-dusk-tint); --cond-tint-op: var(--tod-dusk-op); --vista-lift: var(--vista-lift-dusk); }
+body.cond-night { --cond-tint: var(--tod-night-tint); --cond-tint-op: var(--tod-night-op); --vista-lift: var(--vista-lift-night); --moon-op: 1; }
+/* dawn is a plain rose-grey scrim, not multiply, so it sits between night and day instead of sinking the water */
+body.cond-dawn .pond::after { mix-blend-mode: normal; }
+/* a cool screen layer keeps night cold in hue while the tint keeps its depth, so shapes stay separable */
+.pond::before { content: ''; position: absolute; inset: 0; z-index: 121; background: var(--moon-veil); opacity: var(--moon-op); mix-blend-mode: screen; pointer-events: none; }
+/* rain: a skewed tile of streaks falls by background-position; the fall distance is a whole number of both tile heights, so the loop is seamless */
+.pd-rain { left: -6%; top: 0; width: 112%; height: 100%; z-index: 130; pointer-events: none; opacity: var(--rain-op); transform: skewX(var(--rain-tilt));
+  background-color: var(--rain-veil);
+  background-image: var(--rain-fig-near), var(--rain-fig-far);
+  background-size: var(--rain-size-near), var(--rain-size-far); }
+/* night rain is dimmer and slate, never white, so streaks sit near the scene's own value */
+body.cond-night .pd-rain { opacity: var(--rain-op-night); background-image: var(--rain-fig-near-night), var(--rain-fig-far-night); }
+@keyframes pd-rainfall { from { background-position: 0 0, 0 0; } to { background-position: 0 var(--rain-fall), 0 var(--rain-fall); } }
+.pond.live .pd-rain { animation: pd-rainfall var(--rain-t) linear infinite; }
+/* raindrop rings reuse the leaf's wavelet art on their own faster beat */
+@keyframes pd-rainring { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); } 30% { opacity: var(--pd-rainring-op); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); } }
+/* feathered cuts turn the painted wavelet into partial arcs (a linear cut reads as a crescent, a conic wedge as a sliver); the mask angle jitters instead of the art rotating, so the ellipse keeps its water perspective; app.js sets --arc-cut/from/to per ring */
+.pd-rainring { z-index: 6; width: calc(var(--pd-wave-w) * var(--ring-scale, 1)); opacity: 0; transform: translate(-50%, -50%) scale(.35); pointer-events: none; --rainring-arc: linear-gradient(var(--arc-cut), transparent var(--arc-from), black var(--arc-to)); }
+.pd-rainring img { display: block; width: 100%; -webkit-mask-image: var(--rainring-arc); mask-image: var(--rainring-arc); }
+.pond.live .pd-rainring { animation: pd-rainring var(--pd-rainring-t) ease-out infinite; animation-delay: var(--d); }
+
+/* the key: names set in cream on the foot of the painting; only the rows take clicks, so ducks behind stay reachable */
+.platekey { list-style: none; columns: 2; column-gap: var(--sp-12); max-width: var(--key-w); margin: 0; padding: 0; text-align: left; pointer-events: none; }
+.platekey li { break-inside: avoid; }
+.keyrow { display: block; width: fit-content; padding: var(--sp-1) 0; border: 0; background: none; color: var(--paper-glow); text-shadow: var(--sh-halo); font-size: var(--fs-body); text-align: left; cursor: pointer; pointer-events: auto; text-decoration: underline dotted var(--key-line); text-underline-offset: var(--sp-1h); }
+.keyrow .kn { font-style: italic; color: var(--paper-edge); }
+.keyrow .ks { font-family: var(--font-sc); letter-spacing: var(--track-sc); }
+.keyrow .kt { font-style: italic; }
+.keyrow:hover, .keyrow.hot { text-decoration-color: var(--paper-glow); }
+.keyrow:focus-visible { outline-color: var(--paper); }
+/* the leather book is the way in: bottom right, cream ring on focus like the close ribbon */
+.bookbtn { position: relative; display: block; margin-left: auto; margin-right: var(--sp-4); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; pointer-events: auto; transform: rotate(var(--tag-rot)); filter: drop-shadow(var(--bw-1) 0 0 var(--leather-deep)) drop-shadow(calc(-1 * var(--bw-1)) 0 0 var(--leather-deep)) drop-shadow(0 var(--bw-1) 0 var(--leather-deep)) drop-shadow(0 calc(-1 * var(--bw-1)) 0 var(--leather-deep)) drop-shadow(var(--sp-1) var(--sp-2) var(--sp-3) var(--shadow-deep)); transition: transform var(--t-fast); }
+.bookbtn-tag { display: flex; align-items: center; }
+.bookbtn-img { display: block; flex: none; width: var(--book-btn-w); height: var(--book-btn-w); }
+.bookbtn .sc, .bookbtn-eye, .bookbtn::before { display: none; }
+.bookbtn:hover, .bookbtn:focus-visible { transform: translateY(calc(-1 * var(--sp-1))) rotate(var(--tag-rot)); }
+.bookbtn:focus-visible { outline-color: var(--paper); }
+/* optional paper mount behind the folio for pale water: a small deckled hang-tag, no label */
+.bookbtn.mount { margin-right: calc(-1 * var(--sp-12)); filter: drop-shadow(var(--sp-1) var(--sp-2) var(--sp-3) var(--shadow-mid)); }
+.bookbtn.mount .bookbtn-tag { padding: var(--sp-4) var(--sp-9) var(--sp-4) var(--tag-tip); background: linear-gradient(var(--paper), var(--paper-aged)); clip-path: var(--tag-deckle); }
+.bookbtn.mount .bookbtn-eye { display: block; position: absolute; left: var(--sp-6); top: 50%; width: var(--sp-3); height: var(--sp-3); margin-top: calc(-1 * var(--sp-1h)); border-radius: 50%; background: var(--shadow-deep); box-shadow: 0 0 0 var(--sp-1) var(--paper-edge); }
+.bookbtn.mount::before { display: block; content: ''; position: absolute; left: calc(-1 * var(--sp-6)); top: 50%; width: var(--sp-10); height: var(--sp-7); margin-top: calc(-1 * var(--sp-5)); border: var(--sp-1) solid var(--twine); border-radius: 50%; transform: rotate(-12deg); pointer-events: none; }
+
+/* overlay: the book opens over the dimmed, held pond; a lamp glow comes up behind the folio as it opens */
+@keyframes pd-dim-in { from { opacity: 0; } to { opacity: 1; } }
 .overlay {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: var(--veil);
-  backdrop-filter: blur(var(--blur));
+  background: radial-gradient(60% 55% at 50% 52%, var(--pd-lamp), transparent 70%), var(--pd-dim);
   align-items: center;
   justify-content: center;
-  padding: var(--sp-10);
+  padding: var(--sp-10) calc(var(--sp-12) * 2 + var(--sp-5));
 }
-.overlay.open { display: flex; }
-.bookzone { perspective: var(--perspective); }
+.overlay.open { display: flex; animation: pd-dim-in var(--pd-t-dim) ease; }
+/* the engine sets its own perspective; one on this ancestor too let Safari show a turning sheet's backface mid-turn */
+.bookzone { isolation: isolate; }
 .book {
+  --book-w: calc(var(--stage-h) * var(--pages) * var(--page-ratio) + var(--folio-x));
   position: relative;
-  width: calc(var(--stage-h) * var(--pages) * var(--page-ratio) + var(--folio-x));
+  width: var(--book-w);
   height: calc(var(--stage-h) + var(--folio-y));
   display: flex;
   border-radius: var(--r-lg);
@@ -358,40 +609,49 @@ body {
   opacity: .55;
   pointer-events: none;
 }
-/* the folio's flat pocket, index card and pen sleeve show beside the closed notebook */
+/* blind tooling pressed into the leather: a groove when open, corner motifs on the closed panel and one-page screens (2x art) */
+.tooling {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: var(--tool-w) solid transparent;
+  border-image: var(--tex-tool-rule) 40 round;
+  pointer-events: none;
+}
+.book[data-closed] .tooling { border-width: var(--tool-w-corner); border-image: var(--tex-tool) 128 round; }
+/* the closed folio's pocket (back wall, week card, front) and pen show beside the closed notebook; the figure-ground is in the art */
 .pocket, .pcard, .pen {
   position: absolute;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--t-open);
 }
 .pocket {
-  z-index: 2;
-  top: calc(var(--folio-t) + var(--stage-h) * .3);
-  bottom: var(--folio-b);
-  left: var(--folio-l);
-  width: calc(var(--stage-h) * var(--page-ratio));
-  background: var(--tex-leather) center / cover, linear-gradient(180deg, var(--leather-tool), var(--leather-deep));
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  box-shadow: var(--sh-gutter-left), 0 calc(-1 * var(--sp-1h)) var(--sp-4) var(--shadow-mid);
+  left: calc(var(--folio-l) + var(--stage-h) * var(--page-ratio) * .0703);
+  top: calc(var(--folio-t) + var(--stage-h) * .6536);
+  width: calc(var(--stage-h) * var(--page-ratio) * .859);
+  height: auto;
+  aspect-ratio: 880 / 500;
 }
-.pocket::after, .sleeve::after {
-  content: '';
-  position: absolute;
-  inset: var(--sp-3);
-  border: var(--bw-ring) dashed var(--stitch);
-  border-radius: var(--r-sm);
-  opacity: .7;
-}
-/* the card is as wide as most of the pocket; the pocket covers its lower part */
+.pocket-back { z-index: 3; }
+/* leather behind the front pocket's mouth notch, so a gap between the photos never shows the painted dark wall */
+.pocket-liner { z-index: 3; }
+.pocket-liner i { position: absolute; inset: var(--pocket-liner-inset); background: var(--leather-deep); }
+.pocket-front { z-index: 5; }
 .pcard {
-  z-index: 1;
-  left: calc(var(--folio-l) + var(--stage-h) * var(--page-ratio) * .09);
+  z-index: 4;
+  left: calc(var(--folio-l) + var(--stage-h) * var(--page-ratio) * .0977);
+  top: calc(var(--folio-t) + var(--stage-h) * .3646);
   width: calc(var(--stage-h) * var(--page-ratio) * .82);
   aspect-ratio: 8 / 5;
-  top: calc(var(--folio-t) + var(--stage-h) * .3 - var(--stage-h) * var(--page-ratio) * .82 * .625 * var(--card-reveal));
+  rotate: -1deg;
+}
+/* the shadow filter lives on the art alone: rotate plus filter on the element that holds the label stops Chrome painting its glyphs */
+.pcard-bg {
+  position: absolute;
+  inset: 0;
   background: var(--tex-card) center / 100% 100% no-repeat;
-  filter: drop-shadow(0 var(--sp-1h) var(--sp-2) var(--shadow-mid));
+  filter: drop-shadow(0 var(--sp-1h) var(--sp-2h) var(--shadow-mid));
 }
 .pcard-label {
   position: absolute;
@@ -404,66 +664,58 @@ body {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  padding: 0 var(--sp-2);
+  padding: 0 var(--sp-3);
   color: var(--kraft-ink);
-  font: italic calc(var(--stage-h) * .019)/var(--lh-tight) var(--font-note);
+  font-size: calc(var(--stage-h) * .0165);
+  font-style: italic;
+  text-wrap: balance;
+  line-height: var(--lh-tight);
 }
-.pcard-label b { font: 700 calc(var(--stage-h) * .03)/var(--lh-tight) var(--font-body); letter-spacing: var(--track-name); }
+.pcard-label em { font: normal calc(var(--stage-h) * .03)/1 var(--font-sc); letter-spacing: var(--track-sc); }
+.pcard-label b { font: normal calc(var(--stage-h) * .02)/var(--lh-tight) var(--font-body); letter-spacing: var(--track-name); }
+/* the pen hangs from the board's right edge, its stitched band on the leather; it is not drawn below 715px */
 .pen {
   z-index: 2;
-  right: var(--sp-1h);
-  top: var(--folio-t);
-  width: calc(var(--folio-r) - var(--sp-1h));
-  height: var(--stage-h);
+  left: calc(100% - var(--sp-8));
+  top: calc(var(--folio-t) + var(--stage-h) * .27);
+  height: calc(var(--stage-h) * .586);
+  aspect-ratio: 170 / 900;
+  rotate: 3deg;
+  opacity: 1;
+  visibility: visible;
 }
-.pen img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--pen-len);
-  max-width: none;
-  translate: -50% -50%;
-  rotate: 90deg;
-  filter: drop-shadow(var(--sp-1) var(--sp-1h) var(--sp-1h) var(--shadow-deep));
-}
-.sleeve {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--sleeve-h);
-  translate: 0 -50%;
-  background: var(--tex-leather) center / cover, var(--leather);
-  border-radius: var(--r-sm);
-  box-shadow: var(--sh-tab), inset 0 0 0 var(--bw-1) var(--shadow-soft);
-}
-.sleeve::after { inset: var(--sp-2); }
-.book[data-closed="front"] .pocket, .book[data-closed="front"] .pcard, .book[data-closed="front"] .pen, .book[data-closed="back"] .pocket { opacity: 1; }
-.book[data-closed="back"] .pocket { left: auto; right: var(--folio-r); box-shadow: var(--sh-gutter-right); }
-.book[data-closed] .tabs { opacity: 0; pointer-events: none; }
-.tabs { transition: opacity var(--t-open); }
+.pen img { display: block; width: 100%; height: 100%; filter: drop-shadow(var(--sp-2h) var(--sp-2h) var(--sp-2) var(--shadow-deep)); }
+.book[data-pockets] .pocket, .book[data-pockets] .pcard, .book[data-pockets] .photostack { opacity: 1; visibility: visible; }
+.pocket.rside { left: auto; right: calc(var(--folio-r) + var(--stage-h) * var(--page-ratio) * .0703); }
+/* the pocket on the closed back cover holds the week's plates as loose photographs, so the scoop never opens onto an empty pocket */
+.photostack { position: absolute; z-index: 4; opacity: 0; visibility: hidden; pointer-events: none; display: grid; align-items: end; justify-items: center;
+  left: auto; right: calc(var(--folio-r) + var(--stage-h) * var(--page-ratio) * .0819); top: calc(var(--folio-t) + var(--stage-h) * .3646);
+  width: calc(var(--stage-h) * var(--page-ratio) * .82); aspect-ratio: 8 / 5; }
+.photo { grid-area: 1 / 1; width: var(--photo-w); aspect-ratio: 4 / 3; padding: var(--sp-3); background: var(--paper-glow); box-shadow: var(--sh-card);
+  rotate: var(--pr, 0deg); translate: var(--px, 0%) calc(-1 * var(--py, 0%)); margin-bottom: 4%; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tabs { transition: none; }
 @keyframes bookin {
   from { transform: translateY(var(--sp-11)) scale(.96); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* pages: the content is laid out at the base size and scaled to the page the flip library draws */
 .page {
   flex: 1;
-  background: var(--paper);
   overflow: hidden;
   position: relative;
   color: var(--ink);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
-/* page content is laid out at the base size and scaled to the page the flip library draws */
 .pagebody {
   position: absolute;
   left: 0;
   top: 0;
   width: var(--page-base-w);
   height: var(--page-base-h);
-  padding: var(--sp-12) var(--margin-out) var(--sp-12) var(--margin-in);
+  padding: var(--pad-t) var(--margin-out) var(--pad-b) var(--margin-in);
   transform: scale(var(--k, 1));
   transform-origin: 0 0;
   overflow: hidden;
@@ -471,161 +723,43 @@ body {
   flex-direction: column;
 }
 .page.left .pagebody { padding-left: var(--margin-out); padding-right: var(--margin-in); }
-/* the termbox sits below the content in the flex column, so text can never run under it */
+/* the footnotes sit below the content in the flex column, so text can never run under them */
 .pagecontent { flex: 1; min-height: 0; overflow: hidden; display: flow-root; }
+.catchword { position: absolute; bottom: var(--sp-4); right: var(--margin-in); margin: 0; font-style: italic; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.page.right .catchword { right: var(--margin-out); }
 .page.left { border-radius: var(--r-sm) 0 0 var(--r-sm); box-shadow: var(--sh-gutter-left); }
 .page.right { border-radius: 0 var(--r-sm) var(--r-sm) 0; box-shadow: var(--sh-gutter-right); }
-.pagenum { position: absolute; bottom: var(--sp-4); font-size: var(--fs-micro); color: var(--ink-faint); }
-.page.left .pagenum { left: var(--sp-8); }
-.page.right .pagenum { right: var(--sp-8); }
-/* stage for the vendored page-flip library; it sizes itself to this box */
-.spread { flex: 1; position: relative; min-width: 0; overflow: hidden; }
-.page.hardcover { background: var(--tex-kraft) center / cover, var(--kraft); color: var(--kraft-ink); box-shadow: var(--sh-gutter-left); }
-.page.hardcover.right { box-shadow: var(--sh-gutter-right); }
-.hardcover .sp-name { color: var(--kraft-ink); }
-.hardcover .scribble { color: var(--kraft-ink); }
-.pagecontent.kraft { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-.kraft .sp-name { font-size: var(--fs-cover); text-transform: uppercase; letter-spacing: var(--track-caps); margin: 0; }
-.kraft .rule { width: var(--cover-art-w); border: 0; border-top: var(--bw-1) solid var(--kraft-rule); margin: var(--sp-7) 0; }
-.booknav { display: flex; justify-content: center; gap: var(--sp-7); margin-top: var(--sp-5); align-items: center; }
-.booknav button {
-  font: var(--fs-nav) var(--font-body);
-  background: var(--paper);
-  border: var(--bw-1) solid var(--paper-edge);
-  border-radius: var(--r-md);
-  padding: var(--sp-3) var(--sp-8);
-  cursor: pointer;
-  color: var(--moss);
+/* stage for the vendored grabfold engine; it sizes itself to this box, and the tabs hang outside it */
+.spread {
+  --grabfold-paper: var(--paper);
+  --grabfold-edge: var(--paper-edge);
+  --grabfold-board: var(--leather);
+  --grabfold-back: var(--paper);
+  --grabfold-shade: var(--shade-warm);
+  flex: 1;
+  position: relative;
+  z-index: 6;
+  min-width: 0;
 }
-.booknav .where { font-size: var(--fs-small); color: var(--paper); font-style: italic; }
-.closebtn {
-  position: absolute;
-  top: var(--close-off);
-  right: var(--close-off);
-  width: var(--close-size);
-  height: var(--close-size);
-  border-radius: 50%;
-  border: 0;
-  background: var(--paper);
-  color: var(--moss);
-  font-size: var(--fs-close);
-  cursor: pointer;
-  box-shadow: var(--sh-close);
-  z-index: 3;
-}
+/* the engine clips its frame and tapers each stack inline; both would cut off the tabs */
+.spread .grabfold-frame { overflow-x: visible !important; }
+.grabfold-stack { clip-path: none !important; pointer-events: none; background-color: var(--stack-paper) !important; }
+.grabfold-stack[data-side="left"] { box-shadow: calc(-1 * var(--bw-1)) 0 var(--sp-1) var(--shadow-soft); }
+.grabfold-stack[data-side="right"] { box-shadow: var(--bw-1) 0 var(--sp-1) var(--shadow-soft); }
+/* the engine greys each stack with a black ramp; a warm one reads as paper edges instead of a flat card */
+.grabfold-stack[data-side="left"] { background-image: repeating-linear-gradient(to right, var(--stack-line) 0 var(--bw-1), transparent var(--bw-1) var(--stack-pitch)), linear-gradient(to left, var(--stack-near), var(--stack-far)) !important; }
+.grabfold-stack[data-side="right"] { background-image: repeating-linear-gradient(to right, var(--stack-line) 0 var(--bw-1), transparent var(--bw-1) var(--stack-pitch)), linear-gradient(to right, var(--stack-near), var(--stack-far)) !important; }
+/* one or two leaves are no pile: the strip would read as a paper sliver beside the page */
+.grabfold-stack[data-thin] { background: none !important; box-shadow: none; }
+/* an exhausted stack goes display:none and would take its tabs with it */
+.book:not([data-closed]) .grabfold-stack { display: block !important; min-width: var(--bw-2); }
+.grabfold-slot .page { width: 100%; height: 100%; }
+/* a drag that starts on the leather or the painting must not sweep a selection across the spread; the prose takes its text back */
+.vista, .overlay { -webkit-user-select: none; user-select: none; }
+.grabfold-slot .pagecontent, .grabfold-slot .foot { -webkit-user-select: text; user-select: text; }
+.measure { position: fixed; left: -200vw; top: 0; visibility: hidden; pointer-events: none; }
+.measure .page { width: var(--page-base-w); height: var(--page-base-h); flex: none; }
 
-/* fore-edge tabs */
-/* the rail hangs off the paper block's right edge, tabs overlapping it by --tab-overlap */
-.tabs {
-  position: absolute;
-  left: calc(100% - var(--folio-r) - var(--tab-overlap));
-  top: calc(var(--folio-t) + var(--stage-h) / 2);
-  transform: translateY(-50%);
-  width: var(--tab-w);
-  --tab-h: min(var(--tab-h-max), calc((var(--stage-h) - (var(--tab-n, 1) - 1) * var(--tab-gap)) / var(--tab-n, 1)));
-  display: flex;
-  flex-direction: column;
-  gap: var(--tab-gap);
-  z-index: 2;
-}
-.tab {
-  display: block;
-  width: 100%;
-  height: var(--tab-h);
-  flex: none;
-  border: var(--bw-1) solid var(--tab-edge);
-  border-left: 0;
-  border-right: var(--tab-stripe-w) solid var(--stripe, var(--tab-edge));
-  cursor: pointer;
-  border-radius: var(--r-torn-a);
-  padding: var(--sp-3) var(--sp-2);
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-  overflow: hidden;
-  font: 700 var(--fs-tab-sc)/1 var(--font-tab);
-  text-transform: uppercase;
-  letter-spacing: var(--track-tab);
-  color: var(--tab-ink);
-  text-align: center;
-  text-decoration: none;
-  box-shadow: var(--sh-tab);
-  background: var(--tab-sheen), var(--tex-manila) center / cover, var(--manila);
-  transform: translateX(var(--tab-tuck));
-  transition: transform var(--t-fast);
-}
-.tab:hover { filter: brightness(1.06); }
-.tab.active {
-  box-shadow: var(--sh-tab-active);
-  outline: var(--bw-1) solid var(--ink-muted);
-  filter: brightness(1.08);
-}
-.tab.t-last {
-  opacity: var(--tab-worn-fade);
-  border-style: dashed;
-}
-/* page-edge history tab: fore-edge tab styling, pinned to the viewport's left edge below the overlay */
-.histtab {
-  position: fixed;
-  left: 0;
-  top: var(--sp-12);
-  z-index: 1;
-  padding: var(--sp-5) var(--sp-4) var(--sp-5) var(--sp-3);
-  border-radius: 0 var(--r-tab) var(--r-tab) 0;
-  background: var(--tab-feature);
-  color: var(--on-tab);
-  font: 700 var(--fs-small)/1 var(--font-body);
-  text-decoration: none;
-  box-shadow: var(--sh-tab);
-  transition: transform var(--t-fast);
-}
-.histtab:hover, .histtab:focus-visible { transform: translateX(var(--sp-1)); box-shadow: var(--sh-tab-active); }
-.histtab:focus-visible, .allweeks:focus-visible { outline: var(--bw-ring) solid var(--tab-ring); }
-.allweeks {
-  position: fixed;
-  left: var(--sp-4);
-  bottom: var(--sp-4);
-  z-index: 1;
-  font-size: var(--fs-small);
-  color: var(--ink-muted);
-}
-.t-idx { --stripe: var(--tab-index); }
-.t-merge { --stripe: var(--tab-feature); }
-.t-parquet { --stripe: var(--tab-perf); }
-.t-goose { --stripe: var(--tab-breaking); }
-.t-ice { --stripe: var(--tab-blog); }
-.t-gloss { --stripe: var(--tab-gloss); }
-.t-more { --stripe: var(--tab-more); }
-.t-last { --stripe: var(--tab-edge); }
-
-/* field-guide plate */
-.plate-duck { position: relative; width: fit-content; margin: 0 auto var(--sp-8); }
-.plate .sp-name, .plate .sp-latin, .plate .sp-meta { text-align: center; }
-.plate-duck img { display: block; width: var(--plate-w); height: auto; }
-.plate-duck img:not(.plate-stamp) { border-radius: var(--r-sm); box-shadow: var(--sh-tab); }
-.plate-duck img.plate-stamp { position: absolute; right: 0; bottom: 0; width: var(--stamp-w); }
-.cover { text-align: center; }
-.cover img { width: var(--cover-art-w); height: auto; margin-top: var(--sp-9); }
-.cover .sp-name { font-size: var(--fs-cover); margin-top: var(--sp-12); }
-.legend { display: flex; flex-wrap: wrap; gap: var(--sp-1h) var(--sp-7); }
-.legend span { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.legend i { width: var(--sp-7); height: var(--sp-6); border-radius: var(--r-sm); flex: none; background: var(--manila); border: var(--bw-1) solid var(--tab-edge); border-right: var(--sp-1h) solid var(--stripe); }
-.front .vignette { width: 100%; height: var(--vignette-h); object-fit: cover; margin: var(--sp-12) 0 var(--sp-7); border-radius: var(--r-sm); }
-.cover.front img { margin-top: 0; }
-.filler { display: flex; align-items: center; justify-content: center; }
-.filler img { width: var(--filler-w); height: auto; opacity: .35; }
-.alsoseen a { color: var(--fern); }
-.sp-name { font-size: var(--fs-title); font-weight: 700; color: var(--ink-strong); margin: 0; letter-spacing: var(--track-name); }
-.sp-latin { font-size: var(--fs-body); font-style: italic; color: var(--ink-latin); margin: 0 0 var(--sp-1); }
-.sp-meta { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-muted); }
-.sp-meta a { color: var(--fern); }
-.sect {
-  margin: var(--sp-6) 0 var(--sp-1h);
-  font-size: var(--fs-sect);
-  text-transform: uppercase;
-  letter-spacing: var(--track-sect);
-  color: var(--moss);
-  font-weight: 700;
-}
 /* paper texture under a translucent paper veil (keeps text readable), darker toward the spine and outer edges */
 .page:not(.hardcover) {
   background:
@@ -643,15 +777,64 @@ body {
     var(--tex-paper) center / 100% 100% no-repeat,
     var(--paper-aged);
 }
-.page .sect { clear: both; }
+.page.hardcover { background: var(--tex-kraft) center / cover, var(--kraft); color: var(--kraft-ink); box-shadow: var(--sh-gutter-left); }
+.page.hardcover.right { box-shadow: var(--sh-gutter-right); }
+
+/* kraft cover */
+.pagecontent.kraft { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.kraft .sp-name { font-size: var(--fs-display); text-transform: uppercase; letter-spacing: var(--track-wide); padding-left: var(--track-wide); color: var(--kraft-ink); text-shadow: 0 var(--bw-1) 0 var(--paper-veil); }
+.kraft .rule { border-top-color: var(--kraft-rule); margin: var(--sp-9) auto; }
+.bugjar { display: block; width: var(--jar-w); text-align: center; text-decoration: none; transition: transform var(--t-fast); }
+.bugjar-page { --jar-w: var(--jar-w-page); margin: var(--sp-11) auto 0; color: var(--kraft-ink); transform: rotate(-3deg); }
+.bugjar-img { display: block; width: 100%; height: auto; user-select: none; }
+.jar-cap { display: block; margin-top: var(--sp-2); font: var(--fs-small)/1 var(--font-sc); letter-spacing: var(--track-sc); }
+.bugjar-page:hover, .bugjar-page:focus-visible { transform: rotate(0deg); }
+.coverlabel { border: var(--bw-2) solid var(--kraft-ink); padding: var(--sp-8) var(--sp-11); color: var(--kraft-ink); }
+.cl-range { font: normal var(--fs-title)/1 var(--font-sc); letter-spacing: var(--track-sc); }
+
+/* running heads: number outside, chapter name centred in small caps */
+.runhead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--bw-1) solid var(--rule-line);
+  font-family: var(--font-sc);
+  font-size: var(--fs-small);
+  letter-spacing: var(--track-sc);
+  color: var(--ink-2);
+}
+.page.right .runhead { flex-direction: row-reverse; }
+.rh-name { flex: 1; text-align: center; }
+.rh-num { min-width: var(--sp-9); font-variant-numeric: oldstyle-nums; }
+
+/* story text */
+.sp-name { font-size: var(--fs-title); color: var(--ink); margin: 0; letter-spacing: var(--track-name); line-height: var(--lh-tight); }
+.sp-latin { font-size: var(--fs-body); color: var(--ink-2); margin: var(--sp-1) 0 var(--sp-2); }
+.sp-latin .sc { font-size: var(--fs-small); }
+.sp-meta { font-family: var(--font-sc); font-size: var(--fs-small); letter-spacing: var(--track-sc); color: var(--ink-2); }
+.sp-meta .brk { color: var(--red); }
+.sp-meta a, .alsoseen a, .seen a { color: var(--moss); text-decoration: none; }
+.sp-meta a:hover, .seen a:hover { text-decoration: underline dotted; }
+.sect { margin: var(--sp-7) 0 var(--sp-1h); font-family: var(--font-sc); font-size: var(--fs-small); letter-spacing: var(--track-sc); color: var(--moss); }
 .page ul { margin: var(--sp-1) 0 0 var(--sp-8); padding: 0; }
-.page li { margin-bottom: var(--sp-2); }
+.page li { margin-bottom: var(--sp-2h); }
+.page sup { font-size: smaller; line-height: 0; color: var(--moss); }
+.scribble { color: var(--ink-2); font-style: italic; line-height: var(--lh-tight); rotate: var(--scribble-tilt); transform-origin: left center; }
+.foot { flex: none; margin-top: var(--sp-4); }
+.foot:empty { display: none; }
+.foot::before { content: ''; display: block; width: 33%; margin-bottom: var(--sp-2h); border-top: var(--bw-1) solid var(--ink-2); }
+.fn { margin: 0 0 var(--sp-1); font-size: var(--fs-small); line-height: var(--lh-tight); color: var(--ink-2); }
+.fn b { font-family: var(--font-sc); letter-spacing: var(--track-sc); color: var(--ink); }
 .sqlbox {
-  background: var(--code-bg);
-  color: var(--code-ink);
-  border-radius: var(--r-sm);
-  padding: var(--sp-4) var(--sp-6);
-  font: var(--fs-micro)/var(--lh-body) var(--font-code);
+  background: var(--paper-sunk);
+  box-shadow: var(--sink-shadow);
+  color: var(--ink);
+  border-top: var(--bw-1) solid var(--ink-2);
+  border-bottom: var(--bw-1) solid var(--ink-2);
+  padding: var(--sp-3) var(--sp-5);
+  font: var(--fs-small)/var(--lh-code) var(--font-code);
   white-space: pre;
   overflow-x: auto;
   margin: var(--sp-3) 0;
@@ -659,7 +842,7 @@ body {
 .tryout { margin-top: var(--sp-3); }
 .runbtn {
   font: inherit;
-  font-size: var(--fs-micro);
+  font-size: var(--fs-small);
   background: var(--paper-sunk);
   color: var(--moss);
   border: var(--bw-1) solid var(--moss);
@@ -667,74 +850,449 @@ body {
   padding: var(--sp-1) var(--sp-4);
   cursor: pointer;
 }
-.runbtn:disabled { cursor: progress; opacity: 0.7; }
-.runout { max-height: var(--runout-max); overflow-y: auto; }
-.runout[hidden], .tryout .scribble[hidden] { display: none; }
-.scribble { color: var(--ink-note); font: italic var(--fs-body)/var(--lh-tight) var(--font-note); rotate: var(--scribble-tilt); transform-origin: left center; }
-.stamp {
-  display: inline-block;
-  border: var(--bw-2) solid var(--red);
-  color: var(--red);
-  padding: var(--sp-1) var(--sp-3);
-  transform: rotate(-4deg);
-  font-weight: 700;
-  font-size: var(--fs-micro);
-  letter-spacing: var(--track-sect);
-}
-.termbox {
-  flex: none;
-  margin-top: var(--sp-6);
-  border: var(--bw-1) solid var(--box-line);
-  background: var(--box-fill);
-  border-radius: var(--r-sm);
-  padding: var(--sp-2h) var(--sp-4);
-  font-size: var(--fs-sect);
-  line-height: var(--lh-tight);
-  color: var(--ink-term);
-}
-.termbox b { color: var(--ink-term-head); font-variant: small-caps; letter-spacing: var(--track-tab); }
-
-/* index and glossary */
-.idx { list-style: none; margin: var(--sp-4) 0 0; padding: 0; }
-.idx li { margin-bottom: var(--sp-7); }
-.idx button {
-  font: var(--fs-nav) var(--font-body);
+.runbtn:disabled { cursor: progress; opacity: .7; }
+.runout[hidden], .tryout .scribble[hidden], .tryout .runwarn[hidden], .resetbtn[hidden] { display: none; }
+.sqlsrc[contenteditable] { cursor: text; outline: none; }
+.sqlsrc[contenteditable]:focus { box-shadow: inset 0 0 0 var(--bw-1) var(--moss); }
+.resetbtn {
+  font: inherit;
+  font-size: var(--fs-small);
   background: none;
+  color: var(--ink-2);
   border: 0;
-  padding: 0;
+  padding: var(--sp-1) var(--sp-3);
   cursor: pointer;
-  color: var(--ink-strong);
-  text-align: left;
+  text-decoration: underline;
 }
-.idx button:hover .t { text-decoration: underline; }
-.idx .t { font-weight: 700; }
-.idx .o { display: block; font-size: var(--fs-note); color: var(--ink-sub); }
-.idx .pg { color: var(--ink-faint); font-size: var(--fs-small); }
-.gloss dt { font-weight: 700; font-variant: small-caps; color: var(--ink-term-head); }
-.gloss dd { margin: 0 0 var(--sp-2); font-size: var(--fs-note); }
-.gloss dd.detail { margin-bottom: var(--sp-4); font-size: var(--fs-small); color: var(--ink-sub); }
+.snipwarn .scribble { margin: var(--sp-1) 0; }
 
-/* narrow screens: the flip library drops to one page at a time */
+/* plate pages: the picture fills the recto inside its impression line */
+.pagecontent.plate, .pagecontent.front { display: flex; flex-direction: column; }
+.pagecontent.front { justify-content: center; }
+.front .plateframe { width: 100%; }
+.platewell { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.plate .plateframe { width: min(100%, calc(var(--plate-max-h) * var(--ar, 1.4) + var(--sp-8))); }
+.plate .platecrop, .rec-plate .platecrop { position: relative; overflow: hidden; aspect-ratio: var(--ar, 1.4); }
+.plate .platecrop img, .rec-plate .platecrop img { position: absolute; max-width: none; height: auto; }
+.platehead { margin-bottom: var(--sp-6); text-align: center; font-size: var(--fs-lead); letter-spacing: var(--track-wide); }
+.plate .platecap, .front .platecap { margin-top: var(--sp-6); font-size: var(--fs-body); }
+.plate .platecap .sc, .front .platecap .sc { font-size: var(--fs-lead); }
+.plateframe img.plate-stamp { position: absolute; right: calc(-1 * var(--sp-8)); bottom: calc(-1 * var(--sp-9)); width: var(--stamp-w); height: auto; transform: rotate(-8deg); mix-blend-mode: multiply; }
+.front .plateframe::after { content: ''; position: absolute; inset: 0; background: var(--tissue); pointer-events: none; }
+.weatherline { margin: var(--sp-5) 0 0; text-align: center; font-style: italic; color: var(--ink-2); }
+
+/* the record page: plate at 65%, the title as the strongest line, values outranking labels, a PR table that may continue */
+.rec-plate .platewell { flex: none; margin-top: var(--sp-2); }
+.rec-plate .plateframe { position: relative; width: min(65%, calc(var(--rec-plate-h) * var(--ar, 1.4) + var(--sp-8))); }
+.rec-plate.roomy .plateframe { width: min(85%, calc(var(--rec-plate-h-roomy) * var(--ar, 1.4) + var(--sp-8))); }
+.colophon { margin: var(--sp-10) 0 0; font-size: var(--fs-small); line-height: var(--lh-tight); color: var(--kraft-ink); }
+.colophon .ds-ink .add, .colophon .ds-ink .del { color: inherit; }
+.rec-plate .plateframe > img:not(.plate-stamp) { display: block; width: 100%; }
+.rec-plate .plateframe img.plate-stamp { width: 50%; right: calc(-1 * var(--sp-5)); bottom: calc(-1 * var(--sp-2)); }
+.rec-plate .platecap { margin-top: var(--sp-3); font-size: var(--fs-small); text-align: center; }
+.rec-title { margin: var(--sp-6) 0 var(--sp-5); padding-top: var(--sp-5); border-top: var(--bw-2) solid var(--ink); font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-name); }
+.rec-title.group { font-size: var(--fs-title); }
+.rec-row { display: grid; gap: var(--sp-6) var(--sp-8); }
+.rec-row.two { grid-template-columns: 1fr 1fr; }
+.rec-row + .rec-row { margin-top: var(--sp-6); }
+.rec-row.line { padding-top: var(--sp-5); border-top: var(--bw-hair) solid var(--ink-2); }
+.rec-cap { font-family: var(--font-sc); font-size: var(--fs-small); letter-spacing: var(--track-sc); color: var(--ink-2); }
+.rec-val { margin-top: var(--sp-1); }
+.rec-row.big .rec-val { font-size: var(--fs-title); line-height: var(--lh-tight); }
+.rec-row.small .rec-val { font-size: var(--fs-body); }
+.rec-val a, .prrow a, .cat-pr { color: var(--moss); text-decoration: none; }
+.brk { color: var(--red); }
+.rec-prs { margin-top: var(--sp-5); padding-top: var(--sp-3); border-top: var(--bw-hair) solid var(--ink-2); }
+.rec-kind { margin-bottom: var(--sp-3); font-family: var(--font-sc); font-size: var(--fs-lead); letter-spacing: var(--track-sc); }
+.brought { margin: 0 0 var(--sp-3); font-style: italic; color: var(--ink-2); font-size: var(--fs-small); }
+.prrow { display: grid; grid-template-columns: calc(var(--sp-12) * 2) minmax(max-content, 1fr) minmax(0, calc(var(--sp-12) * 2)) auto; gap: var(--sp-4); align-items: baseline; padding: var(--sp-1h) 0; border-bottom: var(--bw-hair) solid var(--rule-line); font-size: var(--fs-body); }
+.prrow .nm, .prrow .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prrow .nm { font-family: var(--font-code); font-size: var(--fs-small); }
+.prrow .who { font-size: var(--fs-small); color: var(--ink-2); }
+.prrow.total { grid-template-columns: 1fr auto; margin-top: var(--sp-1); border-top: var(--bw-1) solid var(--ink); border-bottom: 0; }
+.ds { display: inline-flex; gap: var(--sp-4); font-variant-numeric: lining-nums tabular-nums; }
+.ds-ink .add { color: var(--moss); }
+.ds-ink .del { color: var(--sepia); }
+.ds .zero { color: var(--ink-2); opacity: .55; }
+.catbox { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); margin: 0; padding: var(--sp-1) var(--sp-4); background: var(--paper-sunk); box-shadow: var(--sink-shadow); border: var(--bw-1) solid var(--paper-edge); border-left: var(--bw-2) solid var(--ink-2); }
+.catbox .sqlsrc { flex: 1; min-width: 0; margin: 0; font: var(--fs-small)/var(--lh-code) var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.catbox.illustrative .sqlsrc { font-style: italic; }
+.catbox .tools { display: flex; gap: var(--sp-4); align-items: baseline; }
+.catbox .runout, .catbox .scribble { flex-basis: 100%; }
+/* scenario catalogue: function names set in a left margin column, one step per row; names stack above the step when narrow */
+.scen-step { display: flex; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: var(--bw-hair) solid var(--rule-line); }
+.scen-fns { flex: 0 0 var(--scen-fns-w); text-align: right; font: var(--fs-small)/var(--lh-code) var(--font-code); color: var(--moss); overflow-wrap: anywhere; }
+.scen-fns code { display: block; font: inherit; }
+.scen-step .catbox { position: relative; display: block; }
+.scen-step .catbox .tools { position: absolute; right: calc(100% + var(--sp-4)); bottom: var(--sp-1); width: var(--scen-fns-w); justify-content: flex-end; }
+.scen-body { flex: 1; min-width: 0; }
+.scen-say { margin: 0 0 var(--sp-2); line-height: var(--lh-tight); }
+.scen-out { margin-top: var(--sp-1); }
+
+/* notes pages stand in for blank versos */
+.pagecontent.filler { display: flex; flex-direction: column; }
+.notes-title { margin-bottom: var(--sp-4); text-align: center; font-style: italic; color: var(--ink-2); }
+.notes-lines { flex: 1; opacity: .6; background: repeating-linear-gradient(transparent 0 calc(var(--note-line) - var(--bw-1)), var(--rule-line) calc(var(--note-line) - var(--bw-1)) var(--note-line)); }
+
+/* index: dot leaders to the page numbers */
+.page ul.idx, .page ul.seen { list-style: none; margin: var(--sp-4) 0 0; padding: 0; }
+.page .idx li { margin-bottom: var(--sp-7); }
+.idx-row { display: flex; flex-wrap: wrap; align-items: baseline; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.idx-row .t { font-family: var(--font-sc); font-size: var(--fs-lead); letter-spacing: var(--track-sc); }
+.idx-row .lead { flex: 1; align-self: flex-end; min-width: var(--sp-8); margin: 0 var(--sp-3) var(--sp-1h); border-bottom: var(--bw-2) dotted var(--plate-line); }
+.idx-row .pg { font-variant-numeric: oldstyle-nums; }
+.idx-row .o { flex-basis: 100%; font-style: italic; color: var(--ink-2); }
+.idx-row:hover .t { text-decoration: underline dotted; }
+.page .seen li { margin-bottom: var(--sp-5); }
+.seen .src { font-family: var(--font-sc); font-size: var(--fs-small); letter-spacing: var(--track-sc); }
+/* each entry heading carries a wavy tapered stroke in its own kind colour */
+.idx-row .t { position: relative; padding-bottom: var(--sp-1h); }
+.idx-row .t::after, .legend-row span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--sp-1));
+  bottom: 0;
+  height: var(--sp-3);
+  background: var(--kind);
+  opacity: .8;
+  -webkit-mask: var(--squiggle) center / 100% 100% no-repeat;
+  mask: var(--squiggle) center / 100% 100% no-repeat;
+}
+/* the key sits at the index page foot as one ruled strip: caption, then each kind under its own stroke */
+.pagecontent:has(.legend) { display: flex; flex-direction: column; }
+.pagecontent:has(.legend) > ul.idx { margin-bottom: var(--sp-11); }
+.legend { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); width: fit-content; max-width: 100%; margin: auto auto 0; font-size: var(--fs-small); color: var(--ink); }
+.legend-cap { font-family: var(--font-sc); letter-spacing: var(--track-sc); }
+.legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-9); padding: var(--sp-4) var(--sp-9) var(--sp-5); border: var(--bw-1) solid var(--rule-line); border-radius: var(--sp-1); }
+.legend-row span { position: relative; padding-bottom: var(--sp-2); }
+
+/* glossary: run-in small-caps term, definition, then an italic detail */
+.entry { margin-bottom: var(--sp-7); }
+.entry p { margin: 0 0 var(--sp-1h); }
+.entry .term { font-family: var(--font-sc); letter-spacing: var(--track-sc); font-size: var(--fs-lead); }
+.entry .term::after { content: '.'; }
+.entry .detail { color: var(--ink-2); }
+
+/* story running head: folio, dateline, story name */
+.rh-mid { flex: 1; text-align: center; }
+.rh-name.end { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+
+/* a tighter pass over a chapter whose last page held only a line or two */
+.tight { line-height: var(--lh-tight); }
+.tight li { margin-bottom: var(--sp-1); }
+.tight .sect { margin-top: var(--sp-4); }
+
+/* snippet-first verso: deck, specimen on its line-number gutter, notes, result slot, vary line, run-in remarks */
+.deck { margin: var(--sp-2) 0 0; color: var(--ink-2); font-size: var(--fs-small); line-height: var(--lh-tight); }
+.spechead { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--sp-4); }
+.spechead small { font: italic var(--fs-small) var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.spechead .tools { display: inline-flex; gap: var(--sp-4); align-items: baseline; }
+.specimen { display: grid; grid-template-columns: var(--sp-12) minmax(0, 1fr); margin: var(--sp-2) 0 0; padding: var(--sp-2h) 0; background: var(--paper-sunk); box-shadow: var(--sink-shadow); border: var(--bw-1) solid var(--ink); outline: var(--bw-hair) solid var(--ink); outline-offset: calc(-1 * var(--sp-2)); }
+.specimen .gut { padding-right: var(--sp-5); text-align: right; white-space: pre; font: italic var(--fs-small)/var(--lh-code) var(--font-body); color: var(--ink-2); }
+.specimen .sqlsrc { margin: 0; overflow-x: auto; white-space: pre; font: var(--fs-small)/var(--lh-code) var(--font-code); }
+.specimen.codeblock { display: block; margin: 0; padding: var(--sp-3) var(--sp-6); overflow-x: auto; font: var(--fs-small)/var(--lh-code) var(--font-code); white-space: pre; }
+.notes { margin: var(--sp-2) 0 0; padding: 0; list-style: none; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.notes li { display: grid; grid-template-columns: var(--sp-12) 1fr; margin: 0 0 var(--sp-1); }
+.notes li i { padding-right: var(--sp-5); text-align: right; color: var(--ink-2); }
+.try { margin: var(--sp-3) 0 0 var(--sp-12); padding-top: var(--sp-2); border-top: var(--bw-hair) solid var(--ink-2); color: var(--ink-2); font-size: var(--fs-small); line-height: var(--lh-tight); }
+.try .tryline { margin: 0; font-style: italic; }
+.got { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-9); align-items: flex-start; margin-top: var(--sp-2); }
+.got > * { visibility: hidden; }
+.try.shown .got > * { visibility: visible; }
+.try:not(.shown) .got { background: linear-gradient(var(--rule-line), var(--rule-line)) 0 calc(100% - var(--sp-4)) / 100% var(--bw-1) no-repeat; }
+.got .pencil { flex: 1 1 var(--verdict-min); margin: var(--sp-2) 0 0; font-style: italic; }
+.runin { margin: var(--sp-2) 0 0; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.runin .sc { color: var(--moss); }
+.btnlink { padding: 0; border: 0; border-bottom: var(--bw-1) dotted var(--ink-2); background: none; color: var(--ink-2); font: italic var(--fs-small) var(--font-body); cursor: pointer; }
+.catbox .runbtn, .catbox .resetbtn { padding: 0; border-radius: 0; text-decoration: none; }
+.fn-key { font-style: italic; }
+
+/* captured output as a ruled table */
+.rt { margin: 0; border-collapse: collapse; border-top: var(--bw-1) solid var(--ink); border-bottom: var(--bw-1) solid var(--ink); font: var(--fs-small)/var(--lh-code) var(--font-code); }
+.rt th { padding: var(--sp-1) var(--sp-9) var(--sp-1) 0; border-bottom: var(--bw-hair) solid var(--ink); text-align: left; font-family: var(--font-sc); letter-spacing: var(--track-sc); }
+.rt th small { margin-left: var(--sp-3); font: italic var(--fs-small) var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.rt td { padding: 0 var(--sp-9) var(--sp-1) 0; white-space: pre; }
+.rt td.num { text-align: right; }
+pre.rt { margin: 0; padding: var(--sp-2) 0; max-width: 100%; overflow-x: auto; white-space: pre; }
+.runout { max-height: var(--runout-max); overflow-y: auto; margin: 0; font: var(--fs-small)/var(--lh-code) var(--font-code); white-space: pre; }
+
+/* the result slot: result and card share one grid cell, so the slot is as tall as the taller of the two */
+.slot { position: relative; display: grid; margin-top: var(--sp-4); perspective: var(--perspective-card); perspective-origin: 50% -60%; }
+.slot > * { grid-area: 1 / 1; }
+.under { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-9); align-items: flex-start; padding: var(--sp-2) 0 0 var(--sp-12); font-size: var(--fs-small); }
+.slot:has(.runout:not([hidden])) .rt { display: none; }
+/* a bare result sitting above a figure lines up with the figure's left edge instead of floating in the annotation gutter */
+.pagebody:has(.fig) .slot:not(.card) .under { padding-left: var(--sp-3); }
+/* a bare result needs a name or a one-cell table reads as debris */
+.slot:not(.card) .under::before { content: 'Result'; flex: 0 0 100%; font-family: var(--font-sc); letter-spacing: var(--track-sc); color: var(--moss); }
+.verdict { flex: 1 1 var(--verdict-min); margin: var(--sp-2) 0 0; font-style: italic; color: var(--ink-2); line-height: var(--lh-tight); }
+.verdict b { font-weight: 400; }
+.slot.card .under, .slot.card .verdict { visibility: hidden; }
+.slot.card.open .under { visibility: visible; transition: visibility var(--t-none) calc(var(--t-lift) / 2); }
+.slot.card.open .verdict { visibility: visible; transition: visibility var(--t-none) var(--t-lift); }
+.acts { position: absolute; right: 0; bottom: var(--sp-4); display: flex; gap: var(--sp-6); }
+.fn .gl { color: var(--moss); text-decoration: none; }
+.fn .gl:hover { text-decoration: underline dotted; }
+.shade { align-self: start; height: var(--sp-10); background: linear-gradient(var(--card-shade), var(--card-shade-clear)); opacity: 0; transition: opacity var(--t-lift); pointer-events: none; }
+.slot.open .shade { opacity: 1; }
+.stub { position: absolute; left: 0; right: 0; top: calc(-1 * var(--sp-3)); height: var(--sp-3); z-index: 3; background: var(--card-sheet); border: var(--bw-hair) solid var(--card-edge); border-bottom: 0; }
+.stub::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: var(--bw-hair) solid var(--ink-2); }
+.flap { z-index: 2; transform-origin: 50% 0; transition: transform var(--t-lift) var(--card-ease); }
+.slot.open .flap { transform: rotateX(-86deg); visibility: hidden; pointer-events: none; transition: transform var(--t-lift) var(--card-ease), visibility var(--t-none) var(--t-lift); }
+.slot.open .face > * { visibility: hidden; transition: visibility var(--t-none) calc(var(--t-lift) / 2); }
+.face { position: relative; height: 100%; padding: var(--sp-3) var(--sp-8); background: var(--card-sheet); border: var(--bw-hair) solid var(--card-edge); border-bottom: var(--bw-1) solid var(--ink-2); box-shadow: var(--sh-card); }
+.face .ttl { font: var(--fs-small)/var(--lh-tight) var(--font-sc); letter-spacing: var(--track-sc); color: var(--ink-2); }
+.face .q { margin: 0 0 var(--sp-1); font-style: italic; font-size: var(--fs-body); line-height: var(--lh-tight); }
+.choice { display: flex; align-items: center; gap: var(--sp-5); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
+.choice .box { position: relative; flex: none; width: var(--sp-7); height: var(--sp-7); border: var(--bw-1) solid var(--ink-2); transform: rotate(-2deg); }
+.choice[aria-pressed="true"] .box::after { content: ''; position: absolute; left: var(--sp-1h); top: calc(-1 * var(--sp-3)); width: var(--sp-3); height: var(--sp-6); border: solid var(--ink-2); border-width: 0 var(--bw-2) var(--bw-2) 0; transform: rotate(40deg); }
+.face .skip { position: absolute; right: var(--sp-8); bottom: var(--sp-5); }
+
+/* typed cuts: engraved, drawn from the figure's JSON */
+.fig { margin: var(--sp-4) 0; text-align: center; }
+.fig svg { display: block; margin: 0 auto; max-width: 100%; overflow: visible; }
+.fig .ink { filter: url(#fn-ink); }
+.fig .ln { fill: none; stroke: var(--ink); }
+.fig path.rm { stroke: var(--red); }
+.fig text.rm { fill: var(--red); }
+.fig .lab { font: var(--fs-small) var(--font-sc); letter-spacing: var(--track-sc); fill: var(--ink); }
+.fig .sub, .fig .subt, .fig .when, .fig .ask, .fig .pencil { font: italic var(--fs-small) var(--font-body); fill: var(--ink-2); }
+.fig .note { font: var(--fs-small) var(--font-body); fill: var(--ink); }
+.fig .mono { font: var(--fs-small) var(--font-code); fill: var(--ink); }
+.fig .key { font: italic var(--fs-small) var(--font-body); fill: var(--red); }
+.fig .plain { font: var(--fs-small) var(--font-body); fill: var(--ink); }
+.fn-defs .pl { stroke: var(--ink); fill: none; }
+.fn-defs .pd { fill: var(--ink); stroke: none; }
+.fn-defs .pr { stroke: var(--red); fill: none; }
+.fig.unsolved .ans { visibility: hidden; }
+.fig.solved.carded .ans { transition: visibility var(--t-none) var(--t-lift); }
+.fig.solved.carded path.rm, .fig.solved.carded text.rm { transition: stroke var(--t-none) var(--t-lift), fill var(--t-none) var(--t-lift); }
+.fig.solved.carded mark.ins { transition: border-color var(--t-none) var(--t-lift); }
+.fig.unsolved path.rm { stroke: var(--ink); }
+.fig.unsolved text.rm { fill: var(--ink); }
+.fig.solved .uo, .fig.missing .uo { visibility: hidden; }
+.fig.solved .uo { display: none; }
+.fig .hit[tabindex] { cursor: pointer; }
+.fig .hit:focus { outline: none; }
+.fig .hit:focus-visible .lab { fill: var(--red); }
+.fig.solved .hit { cursor: default; }
+.figcap { margin: var(--sp-2) 0 0; text-align: center; font-size: var(--fs-small); line-height: var(--lh-tight); }
+.figcap .n { font-style: italic; }
+.figcap .c { font-family: var(--font-sc); letter-spacing: var(--track-sc); }
+.meas { margin: 0 auto; border-collapse: collapse; border-top: var(--bw-1) solid var(--ink); border-bottom: var(--bw-1) solid var(--ink); font-size: var(--fs-body); }
+.meas th { padding: var(--sp-1h) 0 var(--sp-1) var(--sp-9); border-bottom: var(--bw-hair) solid var(--ink); font: var(--fs-small) var(--font-sc); letter-spacing: var(--track-sc); text-align: right; }
+.meas td { padding: var(--sp-1h) 0 var(--sp-1h) var(--sp-9); text-align: right; font-variant-numeric: oldstyle-nums tabular-nums; }
+.meas th:first-child, .meas td:first-child { padding-left: 0; text-align: left; }
+.meas .u { font-style: italic; color: var(--ink-2); }
+.panel h4 { display: flex; justify-content: space-between; margin: 0 0 var(--sp-2); font: var(--fs-small) var(--font-sc); letter-spacing: var(--track-sc); }
+.panel h4 i { font: italic var(--fs-small) var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.panel h4 .k { margin-right: var(--sp-3); font: italic var(--fs-small) var(--font-body); letter-spacing: 0; }
+.panel + .panel { margin-top: var(--sp-4); }
+.panel pre { text-align: left; }
+.fig mark.ins { padding: 0; background: none; color: inherit; border-bottom: var(--bw-ring) solid var(--red); }
+.fig.unsolved mark.ins { border-bottom-color: transparent; }
+
+@media print {
+  .slot.card .under, .slot.card .verdict, .got > * { visibility: visible; }
+  .flap, .stub, .shade, .acts { display: none; }
+  .fig.unsolved .ans { visibility: visible; }
+  .fig.unsolved path.rm { stroke: var(--red); }
+  .fig.unsolved text.rm { fill: var(--red); }
+  .fig.unsolved mark.ins { border-bottom-color: var(--red); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flap, .shade, .slot.card.open .under, .slot.card.open .verdict, .slot.open .face > *, .fig.solved.carded .ans,
+  .fig.solved.carded path.rm, .fig.solved.carded text.rm, .fig.solved.carded mark.ins { transition: none; }
+  .slot.open .flap { transform: none; visibility: hidden; }
+}
+
+/* nav under the book, over the dimmed pond: typographic, with a ribbon to close */
+.booknav { display: flex; justify-content: center; align-items: baseline; gap: var(--sp-8); margin-top: var(--sp-6); }
+.booknav .where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.booknav button { padding: var(--sp-1) var(--sp-2); white-space: nowrap; border: 0; background: none; color: var(--paper); font-size: var(--fs-body); font-style: italic; cursor: pointer; }
+.booknav button:hover:not(:disabled) { text-decoration: underline dotted; }
+.booknav button:disabled { opacity: .4; cursor: default; }
+.booknav button:focus-visible { outline-color: var(--paper); }
+.booknav .where { color: var(--paper); font-style: italic; opacity: .8; }
+.closebtn {
+  position: absolute;
+  z-index: 7;
+  top: calc(-1 * var(--sp-3));
+  left: var(--sp-5);
+  width: var(--ribbon-w);
+  height: var(--ribbon-h);
+  padding: var(--sp-5) 0 var(--sp-7);
+  border: 0;
+  background: var(--red);
+  color: var(--on-tab);
+  writing-mode: vertical-rl;
+  font-family: var(--font-sc);
+  font-size: var(--fs-small);
+  letter-spacing: var(--track-sc);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  cursor: pointer;
+  z-index: 3;
+}
+.closebtn:focus-visible { outline-color: var(--paper); }
+
+/* the leaf strip and its flags: one piece of art per tab (cast shadow base plus a grey flag tinted by kind), labels live text; --fk scales it all with the stage */
+/* both gutters of the frame are equal; the engine's stack on each side parents the flags that sit on it */
+.grabfold-stack { z-index: 3; }
+/* a tab is a small laminated label wrapped over its leaf's fore-edge: the adhered part lies on the page face, the crease sits at the block edge, the rest protrudes into the gutter */
+.tab {
+  --th: min(calc(var(--tab-h) * var(--fk, 1)), calc(var(--stage-h) * var(--tstep, .09) * 1.12));
+  position: absolute;
+  left: calc(var(--tx, var(--tab-depth0)) - var(--tab-adhere));
+  top: calc(100% * var(--ty, .5) - var(--th) / 2);
+  width: calc(var(--tab-adhere) + var(--tab-out));
+  height: var(--th);
+  padding: 0;
+  border: var(--bw-1) solid var(--tab-edge);
+  border-left: 0;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background:
+    linear-gradient(90deg, transparent calc(var(--tab-adhere) - var(--bw-1)), var(--tab-crease) calc(var(--tab-adhere) - var(--bw-1)), var(--tab-crease) var(--tab-adhere), transparent var(--tab-adhere)),
+    linear-gradient(90deg, transparent var(--tab-adhere), var(--tab-fold-shade) calc(var(--tab-adhere) + var(--sp-1)), transparent calc(var(--tab-adhere) + var(--sp-3))),
+    linear-gradient(90deg, var(--tab-face-veil) var(--tab-adhere), transparent var(--tab-adhere)),
+    linear-gradient(color-mix(in srgb, var(--tint, var(--manila)) var(--tab-tint), transparent), color-mix(in srgb, var(--tint, var(--manila)) var(--tab-tint), transparent)),
+    var(--tex-manila) center / cover, var(--manila);
+  box-shadow: var(--tab-shadow);
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: none;
+  /* an open-ended inset so the shadow still shows, and so .deep can ease in and out instead of snapping when a tab comes forward */
+  clip-path: inset(calc(-1 * var(--sp-11)));
+  transition: width var(--t-fast), clip-path var(--t-open), translate var(--t-fast) ease-out;
+}
+.tab.land { transition: width var(--t-fast), translate var(--t-fast) ease-out; }
+.tab:hover { filter: brightness(1.06); }
+.tab { z-index: var(--tz, 0); pointer-events: auto; }
+/* the selected tab grows outward from its root, so its adhered part and crease never leave the block edge */
+/* only the tab on the open page's own leaf lies on it; deeper tabs emerge from the edge of their leaf, so the flap and crease are cut away */
+.tab.deep { clip-path: inset(0 0 0 var(--tab-adhere)); }
+.tab.left.deep { clip-path: inset(0 var(--tab-adhere) 0 0); }
+.tab.active { z-index: calc(var(--tz, 0) + 1000); width: calc(var(--tab-adhere) + var(--tab-out) + var(--flag-nudge) * var(--fk, 1) * 2); }
+/* leaves already turned: the same label wrapped over the left block edge, mirrored */
+.tab.left {
+  left: auto;
+  right: calc(var(--tx, var(--tab-depth0)) - var(--tab-adhere));
+  border: var(--bw-1) solid var(--tab-edge);
+  border-right: 0;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  background:
+    linear-gradient(270deg, transparent calc(var(--tab-adhere) - var(--bw-1)), var(--tab-crease) calc(var(--tab-adhere) - var(--bw-1)), var(--tab-crease) var(--tab-adhere), transparent var(--tab-adhere)),
+    linear-gradient(270deg, transparent var(--tab-adhere), var(--tab-fold-shade) calc(var(--tab-adhere) + var(--sp-1)), transparent calc(var(--tab-adhere) + var(--sp-3))),
+    linear-gradient(270deg, var(--tab-face-veil) var(--tab-adhere), transparent var(--tab-adhere)),
+    linear-gradient(color-mix(in srgb, var(--tint, var(--manila)) var(--tab-tint), transparent), color-mix(in srgb, var(--tint, var(--manila)) var(--tab-tint), transparent)),
+    var(--tex-manila) center / cover, var(--manila);
+}
+/* a copy of the turning leaf's tab rides the engine's fold: the layer takes the flap's own transform, so the tab stays on the fore-edge */
+.rideleaf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.rideface { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.rideface.back { display: none; transform: rotateY(var(--flip-deg)); }
+.tab.rider { pointer-events: none; transition: none; }
+.tab.rider.left { left: calc(-1 * var(--tab-out)); right: auto; }
+.tab.rider:not(.left) { left: calc(100% - var(--tab-adhere)); }
+.tab.rider.inv .tlab { transform: none; }
+.sp-sub { margin-top: var(--sp-11); }
+.tab.t-last { opacity: var(--tab-worn-fade); }
+.tlab {
+  position: absolute;
+  inset: 0 0 0 var(--tab-adhere);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: calc(var(--flag-font) * var(--fk, 1))/1 var(--font-sc);
+  letter-spacing: var(--track-sc);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tab.left .tlab { inset: 0 var(--tab-adhere) 0 0; }
+.t-idx { --kind: var(--tab-index); --tint: var(--tint-idx); }
+.t-sql { --kind: var(--tab-feature); --tint: var(--tint-sql); }
+.t-perf { --kind: var(--tab-perf); --tint: var(--tint-perf); }
+.t-goose { --kind: var(--tab-breaking); --tint: var(--tint-goose); }
+.t-blog { --kind: var(--tab-blog); --tint: var(--tint-blog); }
+.t-ext { --kind: var(--tab-ext); --tint: var(--tint-ext); }
+.t-internals { --kind: var(--tab-internals); --tint: var(--tint-internals); }
+.t-gloss { --kind: var(--tab-gloss); --tint: var(--tint-gloss); }
+.t-more { --kind: var(--tab-more); --tint: var(--tint-more); }
+.t-last { --tint: var(--tint-last); }
+
+/* page-edge history tab, pinned to the viewport's left edge below the overlay */
+.histtab {
+  position: fixed;
+  left: 0;
+  top: var(--sp-12);
+  z-index: 1;
+  padding: var(--sp-5) var(--sp-4) var(--sp-5) var(--sp-3);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--tab-feature);
+  color: var(--on-tab);
+  font-size: var(--fs-small);
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: var(--sh-tab);
+  transition: transform var(--t-fast);
+}
+.histtab:hover, .histtab:focus-visible { transform: translateX(var(--sp-1)); box-shadow: var(--sh-tab-active); }
+.allweeks { position: fixed; right: var(--sp-8); top: var(--sp-8); z-index: 1; font-size: var(--fs-small); color: var(--paper-glow); text-shadow: var(--sh-halo); }
+
+/* narrow screens: one page at a time, tabs become a strip of chips under the book */
 @media (max-width: 714px) {
   :root {
     --pages: 1;
     --page-base-w: var(--narrow-base-w);
     --page-base-h: var(--narrow-base-h);
-    --plate-w: var(--narrow-plate-w);
+    --margin-out: var(--narrow-margin-out);
+    --margin-in: var(--narrow-margin-in);
+    --pad-t: var(--narrow-pad);
+    --pad-b: var(--narrow-pad);
     --stamp-w: var(--narrow-stamp-w);
-    --vignette-h: var(--narrow-vignette-h);
+    --folio-l: var(--sp-8);
+    --folio-r: var(--sp-8);
+    --book-vw: 96vw;
   }
-  .tab { font-size: var(--fs-tab-narrow); letter-spacing: 0; padding-block: var(--sp-1h); }
-  .pond { aspect-ratio: var(--pond-aspect-narrow); }
-  .ducklabel { max-width: var(--label-max-narrow); font-size: var(--fs-micro); padding-inline: var(--sp-3); }
-  .bookicon { padding: var(--sp-3); }
-  .bookicon img { width: var(--icon-w-narrow); }
-  .bookicon .lbl { display: none; }
-  .pond.crowd .ducklabel { max-width: var(--label-max-crowd); }
+  .platekey { columns: 1; max-height: 34vh; overflow-y: auto; }
+  .vfoot { --foot-lift: var(--sp-8); flex-direction: column-reverse; align-items: stretch; gap: var(--sp-4); padding: var(--sp-6); }
+  .bookbtn { margin-right: calc(-1 * var(--sp-6)); }
+  .rh-mid { display: none; }
+  .rh-name.end { flex: 1; max-width: none; text-align: center; }
+  .page.right .runhead { flex-direction: row; }
+  .book[data-cover] .tooling { border-width: var(--tool-w-corner); border-image: var(--tex-tool) 128 round; }
+  .specimen .sqlsrc, .specimen.codeblock { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+  .overlay { padding: var(--sp-10); }
+  .pen { display: none; }
+  .scen-step { flex-direction: column; gap: var(--sp-1); }
+  .scen-fns { flex-basis: auto; text-align: left; }
+  .scen-step .catbox { display: flex; flex-direction: column; }
+  .scen-step .catbox .tools { position: static; width: auto; align-self: flex-end; }
+  .tabs { position: static; width: auto; height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .tab, .tab.left {
+    --kind: var(--tab-edge);
+    position: static;
+    width: auto;
+    height: auto;
+    padding: var(--sp-1) var(--sp-5);
+    border: var(--bw-1) solid var(--tab-edge);
+    border-radius: var(--r-sm);
+    background: linear-gradient(color-mix(in srgb, var(--kind) var(--tab-tint), transparent), color-mix(in srgb, var(--kind) var(--tab-tint), transparent)), var(--tex-manila) center / cover, var(--manila);
+    box-shadow: none;
+    font: var(--fs-small)/var(--lh-body) var(--font-sc);
+    letter-spacing: var(--track-sc);
+    transform: none;
+  }
+  .tab.t-last { border-style: dashed; }
+  .tab.active, .tab.left.active { width: auto; outline: var(--bw-1) solid var(--ink-2); }
+  .tlab, .tab.left .tlab { position: static; display: inline; writing-mode: horizontal-tb; overflow: visible; transform: none; font: inherit; letter-spacing: inherit; }
+  .closebtn { left: auto; right: var(--sp-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book { animation: none; }
-  .duck:hover, .duck:focus-visible, .bookicon:hover { transform: none; }
-  .tab, .ripple, .bookicon, .duck, .pocket, .pcard, .pen { transition: none; }
+  .book, .overlay.open, .pond * { animation: none; }
+  .tab, .pd-sprite, .duckcap, .pocket, .pcard, .pen, .tabs { transition: none; }
 }
