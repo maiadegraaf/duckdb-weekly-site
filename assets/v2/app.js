@@ -252,6 +252,7 @@
     add(cap, el('span', 'sc', 'Frontispiece.'), txt(' The Pond, as observed ' + rangeText + '.'));
     p.appendChild(cap);
     if (issue.weather) p.appendChild(italicText(el('p', 'weatherline'), issue.weather));
+    p.appendChild(el('p', 'weatherline obsline', obsText()));
   }
   function notesPage(p, i) {
     p.classList.add('filler');
@@ -1651,6 +1652,8 @@
   var PAN_EASE_MS = 700;
   var PAN_DRAG_SLOP = 6;
   var PAN_KEY_STEP = 0.25;
+  var SETTLE_OFF = 0.04; // how far off coverFit's choice the settle-in glide starts
+  var SETTLE_MS = 900; // in step with --t-settle in style.css
   var panTo = function () { return false; };
   var LEAF_LONG = 0.016; // a leaf's long axis as a share of the pond width, about a lily pad's length
   var LEAF_AR = { 'leaf-1': 4, 'leaf-2': 1.478, 'leaf-3': 2.092, 'leaf-4': 3.676, 'leaf-5': 2.23 }; // sprite height over width
@@ -1836,6 +1839,7 @@
         node.setAttribute('aria-label', 'Open ' + s.title + ' (' + c.key + ')');
         add(node, el('span', 'ducknum', String(c.key)), el('span', 'duckcap', s.title));
         node.addEventListener('click', function () { open(s.id, node); });
+        node.dataset.key = String(c.key);
         track(c.key, node);
       }
       box.appendChild(node);
@@ -1881,6 +1885,27 @@
     return h < 6 ? 'night' : h < 9 ? 'dawn' : h < 17 ? 'day' : h < 21 ? 'dusk' : 'night';
   }
 
+  var obsLive = null; // 'rain' | 'dry' once the weather fetch answers; only the fetch may claim liveness
+  // The frontispiece provenance line; a forced ?pond preview gets plain conditions, never liveness or the reader's hour.
+  function obsText() {
+    var tod = todName(), when = tod === 'day' ? 'in daylight' : 'at ' + tod;
+    var forced = POND_FORCE !== null;
+    var rain = forced ? POND_PARTS.indexOf('rain') >= 0 : obsLive === 'rain';
+    var pond = (rain ? 'rain over the pond ' : obsLive === 'dry' ? 'a dry pond ' : 'the pond ') + when;
+    if (forced) return 'obs. — ' + pond;
+    // Each clause names its own source: the weather is Amsterdam's, the hour is the reader's.
+    if (obsLive) {
+      var src = (rain ? 'rain' : 'dry') + ', live from Amsterdam';
+      return 'obs. — ' + src + (tod === 'day' ? ', in the reader’s daylight' : ', at the reader’s ' + tod);
+    }
+    return 'obs. — ' + pond + ', taken at the reader’s hour';
+  }
+  // The fetch can resolve after the book is built, so the line is restated wherever it already hangs.
+  function obsUpdate() {
+    var n = document.querySelector('.obsline');
+    if (n) n.textContent = obsText();
+  }
+
   function rainOn() {
     document.body.classList.add('cond-rain');
     pondLive.forEach(function (p) {
@@ -1912,7 +1937,12 @@
     setTimeout(function () { ctl.abort(); }, WEATHER_WAIT_MS);
     fetch(WEATHER_URL, { signal: ctl.signal, referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.current && d.current.precipitation > 0) rainOn(); })
+      .then(function (d) {
+        if (!d || !d.current || typeof d.current.precipitation !== 'number') return;
+        obsLive = d.current.precipitation > 0 ? 'rain' : 'dry';
+        if (obsLive === 'rain') rainOn();
+        obsUpdate();
+      })
       .catch(function () { /* offline, blocked or slow: the pond stays dry */ });
   }
 
@@ -1971,7 +2001,7 @@
         // A duck cropped out of the window is brought into frame first; the next click opens its story.
         row.addEventListener('click', function () {
           var duck = (hot[c.key] || []).filter(function (n) { return n.classList.contains('duck'); })[0];
-          if (duck && duck.classList.contains('cropped') && panTo(s.id)) return;
+          if (duck && duck.classList.contains('offplate') && panTo(s.id)) return;
           open(s.id, row);
         });
         track(c.key, row);
@@ -1986,6 +2016,8 @@
     add(vista, pond, el('div', 'vscrim'), head, foot);
     app.appendChild(vista);
 
+    // A bird mostly hidden behind a nearer one earns the window nothing, whole or not.
+    var buried = plan.birds.map(function (b) { return pure.pondOcclusion(b, plan.birds) > pure.OCCLUDED_MAX; });
     // Cover-fit: the painting fills the viewport with the focal zone centred; birds cropped out stay reachable through the key.
     function coverFit() {
       var vw = vista.clientWidth, vh = vista.clientHeight, a = pure.POND.aspect;
@@ -1994,7 +2026,8 @@
       var best = 0, bestScore = -Infinity;
       for (var s = 0; s <= 1 - vis + 1e-9; s += 0.005) {
         var score = -Math.abs(f[0] - (s + vis / 2));
-        plan.birds.forEach(function (b) {
+        plan.birds.forEach(function (b, i) {
+          if (buried[i]) return;
           var key = byId[b.id].breaking || String(b.slot).indexOf('focal') === 0 ? 3 : 1;
           if (b.x - b.w / 2 >= s && b.x + b.w / 2 <= s + vis) score += key * 10;
           else if (b.x - b.w / 4 >= s && b.x + b.w / 4 <= s + vis) score += key * 6;
@@ -2022,14 +2055,30 @@
       var ducks = [].slice.call(pond.querySelectorAll('.duck')), rects = ducks.map(function (d) { return d.getBoundingClientRect(); });
       ducks.forEach(function (d, i) {
         var r = rects[i], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var out = cx < 0 || cx > vw || cy < 0 || cy > vh;
+        var offL = cx < 0, offR = cx > vw;
+        var outX = offL || offR, out = outX || cy < 0 || cy > vh;
         d.classList.toggle('cropped', out);
+        // Only a horizontally-cropped duck can be panned back, so only that earns the off-plate tag and the pan-first click.
+        d.classList.toggle('offplate', outX);
         d.inert = out;
-        if (cx < 0) hidL = true;
-        if (cx > vw) hidR = true;
+        markOffPlate(d, outX, offL ? 'left' : 'right');
+        if (offL) hidL = true;
+        if (offR) hidR = true;
       });
       glasses.l.hidden = !hidL;
       glasses.r.hidden = !hidR;
+    }
+    // The key says where a cropped duck went; the row's existing click already pans it back into view.
+    function markOffPlate(duck, out, side) {
+      (hot[duck.dataset.key] || []).forEach(function (n) {
+        if (!n.classList.contains('keyrow')) return;
+        var tag = n.querySelector('.koff');
+        if (!out) { if (tag) tag.remove(); return; }
+        if (!tag) n.appendChild(tag = el('span', 'koff'));
+        var text = ' — off plate, ' + side;
+        // setPan runs per pointermove; skipping no-op writes keeps the drag from relaying out the legend.
+        if (tag.textContent !== text) tag.textContent = text;
+      });
     }
     function panGlasses(side) {
       var b = el('button', 'glasses ' + side);
@@ -2047,17 +2096,21 @@
       vista.appendChild(b);
       return b;
     }
-    // A programmatic pan eases; a drag does not, so the painting follows the pointer exactly.
-    function ease(on) {
-      pond.classList.toggle('easing', on);
-      if (on) setTimeout(function () { pond.classList.remove('easing'); }, PAN_EASE_MS);
+    // A programmatic pan eases over `ms` (a drag does not); the ducks' rects settle only at the end, so the emblems are rechecked then.
+    var easeTimer;
+    function ease(ms) {
+      pond.classList.add('easing');
+      // One timer: an overlapping glide must not have its easing stripped by the previous one's timeout.
+      clearTimeout(easeTimer);
+      easeTimer = setTimeout(function () { easeOff(); setPan(pan.s); }, (ms || PAN_EASE_MS) + 50);
     }
-    // An eased pan to `s`, then one more emblem check once the glide ends.
+    function easeOff() { pond.classList.remove('easing', 'settling'); }
     function panAt(s) {
       pan.moved = true;
-      ease(true);
+      // A pan during the settle glide runs at the ordinary tempo.
+      pond.classList.remove('settling');
+      ease();
       setPan(s);
-      glideCheck();
     }
     function panBy(frac) { panAt(pan.s + frac * pan.vis); }
     function panToBird(id) {
@@ -2066,9 +2119,27 @@
       panAt(b.x - pan.vis / 2);
       return true;
     }
-    // The ducks' rects settle only when the easing ends, so the emblems are checked once more then.
-    function glideCheck() { setTimeout(function () { setPan(pan.s); }, PAN_EASE_MS + 50); }
     panTo = panToBird;
+    // The hint judges emblem visibility at rest, so it must wait for the settle glide.
+    function glassHint() {
+      [glasses.l, glasses.r].forEach(function (g) { if (!g.hidden) g.classList.add('hint'); });
+    }
+    // A short glide into coverFit's choice announces that the painting pans; pan.moved stays false, so resize still owns the window.
+    function settleIn() {
+      if (reduceMotion.matches || !pond.querySelector('.duck.cropped')) return glassHint();
+      var best = pan.s;
+      setPan(best >= SETTLE_OFF ? best - SETTLE_OFF : best + SETTLE_OFF);
+      if (pan.s === best) return glassHint();
+      // Two frames, so the offset start paints before the glide home begins.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          pond.classList.add('settling');
+          ease(SETTLE_MS);
+          setPan(best);
+          setTimeout(glassHint, SETTLE_MS + 60);
+        });
+      });
+    }
 
     var drag = null, dragged = false;
     vista.addEventListener('pointerdown', function (e) {
@@ -2082,7 +2153,7 @@
         drag.on = true;
         try { vista.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic or lost pointer: the drag still follows moves over the vista */ }
         vista.classList.add('grabbing');
-        ease(false);
+        easeOff();
       }
       if (drag.on) { pan.moved = true; setPan(drag.s - dx / pan.w); }
     });
@@ -2106,10 +2177,7 @@
     coverFit();
     window.addEventListener('resize', coverFit);
     pondSync();
-    // One quiet hint on a first visit: whichever emblem is showing breathes once.
-    var seen = false;
-    try { seen = localStorage.getItem('fn-glasses-seen') === '1'; localStorage.setItem('fn-glasses-seen', '1'); } catch (err) { /* private mode */ }
-    if (!seen) [glasses.l, glasses.r].forEach(function (g) { if (!g.hidden) g.classList.add('hint'); });
+    settleIn();
   }
 
   function buildHistoryNav() {

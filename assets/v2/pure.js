@@ -195,6 +195,51 @@
   function pondTier(w) { return w < 0.07 ? 'far' : w < 0.115 ? 'mid' : 'near'; }
   function inZone(z, x, y, w) { return x - w / 2 >= z[0] && x + w / 2 <= z[1] && y >= z[2] && y <= z[3]; }
 
+  // A sprite's box in stage fractions; the waterline sits wl of the way down the sprite.
+  function birdBox(b) {
+    var top = b.y - b.h * b.wl;
+    return [b.x - b.w / 2, top, b.x + b.w / 2, top + b.h];
+  }
+  // The share of a's box that b covers; a NEARER bird (larger y) paints on top.
+  function occludedBy(a, b) {
+    var A = birdBox(a), B = birdBox(b);
+    var ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]);
+    var oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
+    return ox > 0 && oy > 0 ? (ox * oy) / ((A[2] - A[0]) * (A[3] - A[1])) : 0;
+  }
+  function worstOccluder(a, birds) {
+    var worst = { b: null, f: 0 };
+    birds.forEach(function (b) {
+      if (b === a || b.y <= a.y) return;
+      var f = occludedBy(a, b);
+      if (f > worst.f) worst = { b: b, f: f };
+    });
+    return worst;
+  }
+  function pondOcclusion(a, birds) { return worstOccluder(a, birds).f; }
+
+  var OCCLUDED_MAX = 0.25;
+  // clampX(bird, want, dir, occluder) settles where a slide may land; painterly z-order never changes.
+  function pondNudge(birds, clampX) {
+    birds.forEach(function (a) {
+      if (a.pose && a.pose !== 'float') return;
+      for (var pass = 0; pass < 3; pass++) {
+        var worst = worstOccluder(a, birds);
+        if (worst.f <= OCCLUDED_MAX) break;
+        var A = birdBox(a), B = birdBox(worst.b);
+        var oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
+        // The largest overlap that both meets the 25% cap and leaves half the smaller bird's width in the clear.
+        var ox = Math.min(OCCLUDED_MAX * (A[2] - A[0]) * (A[3] - A[1]) / oy, Math.min(a.w, worst.b.w) / 2);
+        var dir = a.x >= worst.b.x ? 1 : -1;
+        var want = worst.b.x + dir * ((a.w + worst.b.w) / 2 - ox);
+        var x = clampX ? clampX(a, want, dir, worst.b) : Math.min(Math.max(want, a.w / 2), 1 - a.w / 2);
+        if (x === a.x) break;
+        a.x = x;
+      }
+    });
+    return birds;
+  }
+
   // The week's pond from the cast; float poses only in water zones, standing ones only on perches, the rest spill to the key.
   function pondCompose(cast, week) {
     var rng = seededRng(week);
@@ -236,9 +281,9 @@
       birds.push(b);
       return b;
     }
-    function clashes(x, y, w, except) {
+    function clashes(x, y, w, except, except2) {
       return birds.some(function (o) {
-        return o !== except && Math.abs(o.y - y) < 0.09 && Math.abs(o.x - x) < Math.max(0.08, (o.w + w) / 2 + 0.025);
+        return o !== except && o !== except2 && Math.abs(o.y - y) < 0.09 && Math.abs(o.x - x) < Math.max(0.08, (o.w + w) / 2 + 0.025);
       });
     }
     // The width the sprite will really be drawn at, so the clash test sees a goose as the goose it is.
@@ -295,6 +340,24 @@
         if (pos2 && place(p, pos2[0], pos2[1], order[k])) return;
       }
       spilled.push(p.c.id);
+    });
+
+    // The nudge keeps the zone and clash rules the planner already promised; the occluder itself is exempt, since the slide is what resolves that pair.
+    pondNudge(birds, function (b, want, dir, occluder) {
+      var lo = b.w / 2 + 0.012, hi = 1 - b.w / 2 - 0.012;
+      var ok = function (x) { return inAnyZone(x, b.y, b.w) && !clashes(x, b.y, b.w, b, occluder); };
+      var start = Math.min(Math.max(want, lo), hi), x, k;
+      // Outward first: past `want` every step only clears more.
+      for (x = start, k = 0; k < 160; k++, x += dir * 0.0025) {
+        if (x < lo || x > hi) break;
+        if (ok(x)) return x;
+      }
+      // No room outward: the nearest allowed spot short of `want` still beats staying buried.
+      for (x = start, k = 0; k < 160; k++, x -= dir * 0.0025) {
+        if (x < lo || x > hi || Math.abs(x - occluder.x) <= Math.abs(b.x - occluder.x)) break;
+        if (ok(x)) return x;
+      }
+      return b.x;
     });
 
     // Facing: edges face inward, the lead faces the centre, and no more than 60% face one way.
@@ -714,6 +777,7 @@
     fmtDay: fmtDay, fmtSpan: fmtSpan, authorsText: authorsText, groupNumber: groupNumber, recordModel: recordModel, mendRecord: mendRecord,
     measuresModel: measuresModel, codeDiff: codeDiff, figureStart: figureStart,
     POND: POND, pondCompose: pondCompose, pondTier: pondTier, speciesScale: speciesScale,
+    occludedBy: occludedBy, pondOcclusion: pondOcclusion, pondNudge: pondNudge, OCCLUDED_MAX: OCCLUDED_MAX,
     CAST: CAST, PLATE_CROPS: PLATE_CROPS, cropGeometry: cropGeometry, roleOf: roleOf, assignCast: assignCast, joinSetup: joinSetup, findTerm: findTerm, splitCaps: splitCaps, roman: roman, issueNumber: issueNumber,
     paginateMeasured: paginateMeasured, seededRng: seededRng,
     formatDecimal: formatDecimal, formatValue: formatValue

@@ -222,6 +222,7 @@
   --brass: #c9a35c;
   --glass-w: 44px;
   --t-pan: .7s;
+  --t-settle: .9s;
   --t-glass-hint: 2.8s;
   --pd-leaf-a-op: .8;
   --pd-boil-op: .5;
@@ -358,15 +359,16 @@ body:has(.overlay.open) :is(.vtitle, .vfoot, .vscrim) { opacity: 0; }
 /* the vista pans by drag and arrow keys; field glasses at an edge say there is more pond that way */
 .vista.grabbing, .vista.grabbing * { cursor: grabbing; user-select: none; }
 .vista > .pond.easing { transition: left var(--t-pan) ease-in-out; }
-.glasses { position: absolute; top: 50%; z-index: 3; width: var(--glass-w); padding: 0; border: 0; background: none; color: var(--brass); opacity: .8; cursor: pointer; transform: translateY(-50%); filter: drop-shadow(0 0 var(--sp-1h) var(--halo)); transition: opacity var(--t-fast); }
-.glasses:hover, .glasses:focus-visible { opacity: 1; }
+.vista > .pond.easing.settling { transition-duration: var(--t-settle); }
+/* the dark disc backs the brass glyph, which otherwise sinks into midtone water at dusk or in rain */
+.glasses { position: absolute; top: 50%; z-index: 3; width: var(--glass-w); padding: 0; border: 0; background: radial-gradient(closest-side, var(--halo) 45%, transparent); color: var(--brass); opacity: 1; cursor: pointer; transform: translateY(-50%); filter: drop-shadow(0 0 var(--sp-1h) var(--halo)) drop-shadow(0 0 var(--sp-4) var(--halo)); transition: opacity var(--t-fast); }
 .glasses[hidden] { display: none; }
 .glasses.l { left: var(--sp-6); }
 .glasses.r { right: var(--sp-6); }
 .glasses svg { display: block; width: 100%; height: auto; }
 .glasses.r svg { transform: scaleX(-1); }
-@keyframes glass-breathe { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
-.glasses.hint { animation: glass-breathe var(--t-glass-hint) ease-in-out 1; }
+@keyframes glass-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.glasses.hint { animation: glass-breathe var(--t-glass-hint) ease-in-out 3; }
 body:has(.overlay.open) .glasses { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) and (min-width: 0) { .vista > .pond.easing { transition: none; } .glasses.hint { animation: none; } }
 
@@ -557,7 +559,8 @@ body.cond-night .pd-rain { opacity: var(--rain-op-night); background-image: var(
 .keyrow { display: block; width: fit-content; padding: var(--sp-1) 0; border: 0; background: none; color: var(--paper-glow); text-shadow: var(--sh-halo); font-size: var(--fs-body); text-align: left; cursor: pointer; pointer-events: auto; text-decoration: underline dotted var(--key-line); text-underline-offset: var(--sp-1h); }
 .keyrow .kn { font-style: italic; color: var(--paper-edge); }
 .keyrow .ks { font-family: var(--font-sc); letter-spacing: var(--track-sc); }
-.keyrow .kt { font-style: italic; }
+.keyrow :is(.kt, .koff) { font-style: italic; }
+.keyrow .koff { white-space: nowrap; }
 .keyrow:hover, .keyrow.hot { text-decoration-color: var(--paper-glow); }
 .keyrow:focus-visible { outline-color: var(--paper); }
 /* the leather book is the way in: bottom right, cream ring on focus like the close ribbon */
@@ -880,6 +883,7 @@ body.cond-night .pd-rain { opacity: var(--rain-op-night); background-image: var(
 .plateframe img.plate-stamp { position: absolute; right: calc(-1 * var(--sp-8)); bottom: calc(-1 * var(--sp-9)); width: var(--stamp-w); height: auto; transform: rotate(-8deg); mix-blend-mode: multiply; }
 .front .plateframe::after { content: ''; position: absolute; inset: 0; background: var(--tissue); pointer-events: none; }
 .weatherline { margin: var(--sp-5) 0 0; text-align: center; font-style: italic; color: var(--ink-2); }
+.obsline { margin-top: var(--sp-2); font-size: var(--fs-small); }
 
 /* the record page: plate at 65%, the title as the strongest line, values outranking labels, a PR table that may continue */
 .rec-plate .platewell { flex: none; margin-top: var(--sp-2); }
